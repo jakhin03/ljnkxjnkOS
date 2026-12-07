@@ -1,0 +1,2017 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="no-referrer" />
+  <title>XINH_VIET.OS — Học Tiếng Việt Cho Bạn Myanmar 🎀</title>
+
+  <!-- Google Fonts: Silkscreen (Pixel OS), Quicksand (Vietnamese), Noto Sans Myanmar (Burmese) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Myanmar:wght@400;600;700&family=Quicksand:wght@500;600;700&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            desktop: '#C8C2F8',
+            ink: '#1E182B',
+            pinkBar: '#FFC8EE',
+            silverBar: '#D8D4EB',
+            pastelPurple: '#B2A4FF',
+            babyPink: '#FFB5E8',
+            skyPixel: '#9AD5FF',
+            winBg: '#FFF9FD',
+            shadowLav: '#8E84C8',
+          },
+          fontFamily: {
+            pixel: ['Silkscreen', 'monospace'],
+            sans: ['Quicksand', 'Noto Sans Myanmar', 'sans-serif'],
+            myanmar: ['Noto Sans Myanmar', 'Quicksand', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --ink: #1E182B;
+      --desktop: #C8C2F8;
+      --pink-bar: #FFC8EE;
+      --silver-bar: #D8D4EB;
+      --purple: #B2A4FF;
+      --pink: #FFB5E8;
+      --sky: #9AD5FF;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      font-family: 'Quicksand', 'Noto Sans Myanmar', sans-serif;
+      background-color: #C8C2F8;
+      background-image: radial-gradient(rgba(30, 24, 43, 0.12) 1.5px, transparent 1.5px);
+      background-size: 18px 18px;
+      color: #1E182B;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-pixel {
+      font-family: 'Silkscreen', monospace;
+    }
+
+    .myanmar-text {
+      font-family: 'Noto Sans Myanmar', 'Quicksand', sans-serif;
+      line-height: 1.7;
+    }
+
+    /* Retro OS Window Styling */
+    .retro-win {
+      background: #FFF9FD;
+      border: 2px solid #1E182B;
+      border-radius: 8px;
+      box-shadow: 4px 4px 0 #1E182B;
+    }
+
+    .retro-win-soft {
+      background: #FFFFFF;
+      border: 2px solid #1E182B;
+      border-radius: 8px;
+      box-shadow: 4px 4px 0 #8E84C8;
+    }
+
+    .retro-bar-pink {
+      background: #FFC8EE;
+      border-bottom: 2px solid #1E182B;
+      border-radius: 6px 6px 0 0;
+    }
+
+    .retro-bar-silver {
+      background: #D8D4EB;
+      border-bottom: 2px solid #1E182B;
+      border-radius: 6px 6px 0 0;
+    }
+
+    .pixel-btn {
+      border: 2px solid #1E182B;
+      box-shadow: 2px 2px 0 #1E182B;
+      transition: transform 0.08s ease, box-shadow 0.08s ease, background-color 0.12s ease;
+    }
+
+    .pixel-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow: 3px 3px 0 #1E182B;
+    }
+
+    .pixel-btn:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0px 0px 0 #1E182B;
+    }
+
+    .pixel-pill {
+      border: 2px solid #1E182B;
+      border-radius: 999px;
+      box-shadow: 2px 2px 0 #1E182B;
+      transition: transform 0.08s ease, box-shadow 0.08s ease;
+    }
+
+    .pixel-pill:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 #1E182B;
+    }
+
+    .win-ctrl-box {
+      width: 20px;
+      height: 20px;
+      border: 2px solid #1E182B;
+      background: #FFFFFF;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11px;
+      font-weight: 700;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .win-dot {
+      width: 11px;
+      height: 11px;
+      border: 2px solid #1E182B;
+      border-radius: 50%;
+      background: #FFFFFF;
+      display: inline-block;
+    }
+
+    /* 3D Flashcard Flip */
+    .perspective-1000 {
+      perspective: 1000px;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner {
+      transform: rotateY(180deg);
+    }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+    }
+
+    /* Floating Background Elements */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float-slow {
+      animation: floatSlow 4.5s ease-in-out infinite;
+    }
+    .animate-float-delayed {
+      animation: floatSlow 5.5s ease-in-out 1.5s infinite;
+    }
+
+    /* Speaking highlight */
+    .speaking-active {
+      background-color: #9AD5FF !important;
+      transform: scale(1.04);
+    }
+
+    /* SOV/SVO Block transition */
+    .syntax-block {
+      transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #EFEBFB; border-left: 2px solid #1E182B; }
+    ::-webkit-scrollbar-thumb { background: #B2A4FF; border: 2px solid #1E182B; }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="pb-20 lg:pb-10 relative">
+
+  <!-- ==================== DECORATIVE PIXEL BACKGROUND SVGS ==================== -->
+  <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden" aria-hidden="true">
+    <!-- Pixel Cloud Top Left -->
+    <svg class="absolute top-16 left-4 w-24 opacity-90 animate-float-slow hidden md:block" viewBox="0 0 64 36" fill="none">
+      <path d="M16 28H48V24H54V16H48V12H40V6H24V12H16V16H10V24H16V28Z" fill="#FFFFFF" stroke="#1E182B" stroke-width="2.5" stroke-linejoin="miter"/>
+      <path d="M22 18H28M38 14H44" stroke="#1E182B" stroke-width="2" stroke-linecap="square"/>
+    </svg>
+    <!-- Pixel Cloud Top Right -->
+    <svg class="absolute top-24 right-8 w-28 opacity-90 animate-float-delayed hidden lg:block" viewBox="0 0 64 36" fill="none">
+      <path d="M14 28H50V24H56V16H48V10H38V6H26V10H18V16H10V24H14V28Z" fill="#FFFFFF" stroke="#1E182B" stroke-width="2.5"/>
+    </svg>
+    <!-- 4-Point Sparkles Bottom Left -->
+    <svg class="absolute bottom-20 left-6 w-28 opacity-85 hidden xl:block" viewBox="0 0 120 48" fill="none">
+      <path d="M20 4L23 19L38 22L23 25L20 40L17 25L2 22L17 19L20 4Z" fill="#FFFFFF" stroke="#1E182B" stroke-width="2"/>
+      <path d="M62 8L64 20L76 22L64 24L62 36L60 24L48 22L60 20L62 8Z" fill="#FFFFFF" stroke="#1E182B" stroke-width="2"/>
+      <path d="M100 4L103 19L118 22L103 25L100 40L97 25L82 22L97 19L100 4Z" fill="#FFFFFF" stroke="#1E182B" stroke-width="2"/>
+    </svg>
+    <!-- Winged Pink Heart Accent -->
+    <svg class="absolute bottom-14 right-6 w-24 opacity-90 animate-float-slow hidden xl:block" viewBox="0 0 80 56" fill="none">
+      <!-- Left Wing -->
+      <path d="M24 24L6 16L10 26L4 30L14 34L12 40L26 36" fill="#FFFFFF" stroke="#1E182B" stroke-width="2"/>
+      <!-- Right Wing -->
+      <path d="M56 24L74 16L70 26L76 30L66 34L68 40L54 36" fill="#FFFFFF" stroke="#1E182B" stroke-width="2"/>
+      <!-- Pink Heart -->
+      <path d="M40 46L24 30C20 26 20 18 26 15C31 12 37 15 40 20C43 15 49 12 54 15C60 18 60 26 56 30L40 46Z" fill="#FFB5E8" stroke="#1E182B" stroke-width="2.2"/>
+      <circle cx="40" cy="28" r="5" fill="#FFFFFF" stroke="#1E182B" stroke-width="2"/>
+      <circle cx="41" cy="28" r="2.2" fill="#1E182B"/>
+    </svg>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast-box" class="fixed top-16 left-1/2 -translate-x-1/2 z-50 pointer-events-none flex flex-col items-center gap-2 w-[92%] max-w-md"></div>
+
+  <!-- ==================== TOP OS MENU BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-[#FFF9FD] border-b-2 border-ink px-3 sm:px-5 py-2 shadow-[0_3px_0_rgba(30,24,43,0.12)]">
+    <div class="max-w-7xl mx-auto flex items-center justify-between gap-2">
+      <!-- OS Brand -->
+      <div class="flex items-center gap-2 cursor-pointer" onclick="switchTab('home')">
+        <span class="w-7 h-7 bg-babyPink border-2 border-ink rounded flex items-center justify-center text-sm shadow-[2px_2px_0_#1E182B]">🎀</span>
+        <div>
+          <div class="font-pixel text-xs sm:text-sm font-bold tracking-tight text-ink">XINH_VIET.OS</div>
+          <div class="text-[10px] text-ink/70 font-semibold hidden sm:block myanmar-text">Myanmar ⇄ Tiếng Việt Desktop</div>
+        </div>
+      </div>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-1.5 sm:gap-2">
+        <!-- Star Counter -->
+        <div class="px-2.5 py-1 bg-pinkBar border-2 border-ink rounded text-xs font-pixel flex items-center gap-1 shadow-[2px_2px_0_#1E182B]" title="Điểm Sao Pixel">
+          <span>★</span>
+          <span id="star-count">10</span>
+        </div>
+
+        <!-- TTS Speed Toggle -->
+        <button id="speed-btn" onclick="toggleSpeed()" class="pixel-btn px-2.5 py-1 bg-white rounded text-xs font-pixel flex items-center gap-1" title="Chuyển tốc độ đọc">
+          <span id="speed-text">1.0x</span>
+        </button>
+
+        <!-- SFX Mute Toggle -->
+        <button id="sfx-btn" onclick="toggleSfx()" class="pixel-btn px-2.5 py-1 bg-silverBar rounded text-xs font-pixel" title="Bật/Tắt âm thanh click pixel">
+          <span id="sfx-text">♪ ON</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- RETRO AUDIO.SYS CONTROL BAR -->
+    <div class="max-w-7xl mx-auto mt-2 pt-2 border-t-2 border-dashed border-ink/20 flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="font-pixel text-[10px] px-2 py-0.5 bg-pastelPurple border-2 border-ink rounded shadow-[1px_1px_0_#1E182B]">AUDIO.SYS</span>
+        <span id="audio-status-badge" class="font-bold text-[11px] px-2 py-0.5 bg-[#D4F8E8] border-2 border-ink rounded">🔊 Cloud VN (Chuẩn)</span>
+      </div>
+
+      <div class="flex items-center gap-1.5 flex-wrap">
+        <!-- Mode Toggle -->
+        <div class="inline-flex border-2 border-ink rounded overflow-hidden shadow-[2px_2px_0_#1E182B]">
+          <button id="mode-cloud-btn" onclick="setAudioMode('cloud')" class="px-2.5 py-1 font-bold text-[11px] bg-babyPink transition-colors" title="Giọng Cloud tiếng Việt chuẩn mọi trình duyệt">
+            ☁️ Cloud VN
+          </button>
+          <button id="mode-local-btn" onclick="setAudioMode('local')" class="px-2.5 py-1 font-bold text-[11px] bg-white border-l-2 border-ink transition-colors" title="Giọng tiếng Việt cài sẵn trên máy">
+            💻 Giọng máy
+          </button>
+        </div>
+
+        <!-- Local Vietnamese Voice Dropdown -->
+        <select id="local-voice-select" onchange="selectLocalVoice(this.value)" class="px-2 py-1 bg-white border-2 border-ink rounded text-[11px] font-semibold max-w-[175px] truncate shadow-[2px_2px_0_#1E182B]" title="Chọn giọng tiếng Việt trên thiết bị">
+          <option value="">Đang tìm giọng VN...</option>
+        </select>
+
+        <!-- Instant Test Button -->
+        <button onclick="speakVN('Xin chào, hôm nay bạn xinh lắm nha!', this)" class="pixel-btn px-2.5 py-1 bg-skyPixel rounded font-pixel text-[10px] font-bold">
+          TEST 🔊
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==================== RETRO DESKTOP ICON DOCK ==================== -->
+  <nav class="max-w-7xl mx-auto px-3 sm:px-5 pt-4 pb-2 relative z-20">
+    <div class="flex items-center justify-start sm:justify-center gap-2 sm:gap-4 overflow-x-auto no-scrollbar py-1">
+      <!-- 1. Floppy Disk: HOME.EXE -->
+      <button onclick="switchTab('home')" data-tab="home" class="dock-btn shrink-0 flex flex-col items-center gap-1 px-3 py-2 rounded-lg border-2 transition-all">
+        <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none">
+          <rect x="4" y="4" width="28" height="28" rx="2" fill="#D8D4EB" stroke="#1E182B" stroke-width="2.2"/>
+          <rect x="9" y="4" width="16" height="10" fill="#FFFFFF" stroke="#1E182B" stroke-width="2"/>
+          <rect x="19" y="6" width="3.5" height="6" fill="#1E182B"/>
+          <rect x="9" y="20" width="18" height="12" fill="#FFC8EE" stroke="#1E182B" stroke-width="2"/>
+          <line x1="12" y1="25" x2="24" y2="25" stroke="#1E182B" stroke-width="1.8"/>
+        </svg>
+        <span class="font-pixel text-[10px] sm:text-[11px]">HOME.EXE</span>
+      </button>
+
+      <!-- 2. Purple Folder: MAP_MM_VN.DIR -->
+      <button onclick="switchTab('map')" data-tab="map" class="dock-btn shrink-0 flex flex-col items-center gap-1 px-3 py-2 rounded-lg border-2 transition-all">
+        <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none">
+          <path d="M4 10C4 8.5 5 7 6.5 7H14L17 11H30C31 11 32 12 32 13V28C32 29 31 30 30 30H6C5 30 4 29 4 28V10Z" fill="#B2A4FF" stroke="#1E182B" stroke-width="2.2"/>
+          <path d="M4 14H32" stroke="#1E182B" stroke-width="2"/>
+          <path d="M23 19L24.5 22L27.5 23.5L24.5 25L23 28L21.5 25L18.5 23.5L21.5 22L23 19Z" fill="#FFF9FD"/>
+        </svg>
+        <span class="font-pixel text-[10px] sm:text-[11px]">MAP_MM_VN</span>
+      </button>
+
+      <!-- 3. Pink Headphones + CD: TONES.WAV -->
+      <button onclick="switchTab('tones')" data-tab="tones" class="dock-btn shrink-0 flex flex-col items-center gap-1 px-3 py-2 rounded-lg border-2 transition-all">
+        <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none">
+          <path d="M8 21V16C8 10.5 12.5 6 18 6C23.5 6 28 10.5 28 16V21" stroke="#1E182B" stroke-width="3.2" stroke-linecap="square"/>
+          <path d="M8 21V16C8 10.5 12.5 6 18 6C23.5 6 28 10.5 28 16V21" stroke="#FFFFFF" stroke-width="1.4"/>
+          <rect x="4" y="19" width="7" height="11" rx="2" fill="#FFB5E8" stroke="#1E182B" stroke-width="2.2"/>
+          <rect x="25" y="19" width="7" height="11" rx="2" fill="#FFB5E8" stroke="#1E182B" stroke-width="2.2"/>
+          <circle cx="18" cy="23" r="5" fill="#D8D4EB" stroke="#1E182B" stroke-width="1.8"/>
+          <circle cx="18" cy="23" r="1.5" fill="#FFFFFF" stroke="#1E182B" stroke-width="1.2"/>
+        </svg>
+        <span class="font-pixel text-[10px] sm:text-[11px]">TONES.WAV</span>
+      </button>
+
+      <!-- 4. Sparkle Heart / Beauty: TU_DO_XINH -->
+      <button onclick="switchTab('vocab')" data-tab="vocab" class="dock-btn shrink-0 flex flex-col items-center gap-1 px-3 py-2 rounded-lg border-2 transition-all">
+        <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none">
+          <path d="M18 31L7 20C4 17 4 11 8 8C11.5 5.5 15.5 7.5 18 11C20.5 7.5 24.5 5.5 28 8C32 11 32 17 29 20L18 31Z" fill="#FFB5E8" stroke="#1E182B" stroke-width="2.2"/>
+          <rect x="11" y="11" width="3" height="3" fill="#FFFFFF"/>
+        </svg>
+        <span class="font-pixel text-[10px] sm:text-[11px]">TU_DO_XINH</span>
+      </button>
+
+      <!-- 5. Love Envelope: LOVE_MAIL -->
+      <button onclick="switchTab('games')" data-tab="games" class="dock-btn shrink-0 flex flex-col items-center gap-1 px-3 py-2 rounded-lg border-2 transition-all">
+        <svg class="w-9 h-9" viewBox="0 0 36 36" fill="none">
+          <rect x="4" y="8" width="28" height="20" rx="2" fill="#FFFFFF" stroke="#1E182B" stroke-width="2.2"/>
+          <path d="M5 9L18 20L31 9" stroke="#1E182B" stroke-width="2"/>
+          <path d="M18 22.5L14.5 19C13.5 18 13.5 16.5 14.8 15.8C15.8 15.2 17 15.8 18 17C19 15.8 20.2 15.2 21.2 15.8C22.5 16.5 22.5 18 21.5 19L18 22.5Z" fill="#FFB5E8" stroke="#1E182B" stroke-width="1.5"/>
+        </svg>
+        <span class="font-pixel text-[10px] sm:text-[11px]">LOVE_MAIL</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ==================== MAIN DESKTOP GRID (LEFT: ACTIVE WINDOW, RIGHT: SIDEBAR WIDGETS) ==================== -->
+  <main class="max-w-7xl mx-auto px-3 sm:px-5 pt-4 grid grid-cols-1 lg:grid-cols-12 gap-6 relative z-10 items-start">
+
+    <!-- LEFT/MAIN WORKSPACE WINDOW (8 cols on lg) -->
+    <div class="lg:col-span-8 relative pt-5">
+      <!-- BIG PINK PIXEL RIBBON BOW PERCHED ON TOP OF MAIN WINDOW -->
+      <svg class="absolute -top-3 left-1/2 -translate-x-1/2 w-24 h-16 z-20 pointer-events-none" viewBox="0 0 96 64" fill="none">
+        <!-- Left Tail -->
+        <path d="M40 34L26 56L36 52L42 58L48 38" fill="#FFC8EE" stroke="#1E182B" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Right Tail -->
+        <path d="M56 34L70 56L60 52L54 58L48 38" fill="#FFC8EE" stroke="#1E182B" stroke-width="2.5" stroke-linejoin="round"/>
+        <!-- Left Loop -->
+        <path d="M44 30C34 10 12 8 10 24C8 36 26 42 44 34Z" fill="#FFB5E8" stroke="#1E182B" stroke-width="2.5"/>
+        <path d="M20 22C24 20 30 22 36 27" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+        <!-- Right Loop -->
+        <path d="M52 30C62 10 84 8 86 24C88 36 70 42 52 34Z" fill="#FFB5E8" stroke="#1E182B" stroke-width="2.5"/>
+        <path d="M76 22C72 20 66 22 60 27" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+        <!-- Center Knot -->
+        <rect x="41" y="23" width="14" height="14" rx="4" fill="#FFC8EE" stroke="#1E182B" stroke-width="2.5"/>
+      </svg>
+
+      <!-- MAIN RETRO OS WINDOW FRAME -->
+      <div class="retro-win overflow-hidden">
+        <!-- Window Title Bar -->
+        <div class="retro-bar-silver px-4 py-2.5 flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span id="main-win-icon" class="text-sm">💾</span>
+            <span id="main-win-title" class="font-pixel text-xs sm:text-sm font-bold text-ink">HOME.EXE — Bàn Làm Việc Xinh</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="win-dot"></span>
+            <span class="win-dot bg-pinkBar"></span>
+            <span class="win-dot bg-pastelPurple"></span>
+          </div>
+        </div>
+
+        <!-- Window Body -->
+        <div class="p-4 sm:p-6 space-y-5">
+
+          <!-- ==================== TAB 1: HOME.EXE ==================== -->
+          <section id="tab-home" class="tab-view space-y-5">
+            <!-- Greeting Box -->
+            <div class="bg-white border-2 border-ink rounded-lg p-4 sm:p-5 shadow-[3px_3px_0_#FFC8EE] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="space-y-1.5">
+                <span class="inline-block px-2.5 py-0.5 bg-pinkBar border-2 border-ink rounded text-[10px] font-pixel">WELCOME_PRINCESS.TXT</span>
+                <h1 class="text-xl sm:text-2xl font-bold text-ink">Xin chào! မင်္ဂလာပါ 🌸</h1>
+                <p class="text-sm text-ink/80 myanmar-text">
+                  ဗီယက်နမ်စာကို မြန်မာစာနဲ့ ယှဉ်တွဲပြီး အလွယ်ကူဆုံးနဲ့ ချစ်စရာအကောင်းဆုံး လေ့လာကြမယ်နော်!
+                </p>
+              </div>
+              <button onclick="speakVN('Xin chào công chúa nhỏ! Hôm nay học tiếng Việt thật vui nhé!', this)" class="pixel-pill shrink-0 px-4 py-2.5 bg-babyPink font-pixel text-xs font-bold flex items-center justify-center gap-1.5">
+                <span>🔊</span> NGHE CHÀO
+              </button>
+            </div>
+
+            <!-- Retro Download / Progress Bar -->
+            <div class="bg-[#F6F3FF] border-2 border-ink rounded-lg p-4 space-y-2.5">
+              <div class="flex items-center justify-between text-xs font-pixel">
+                <span>LOADING VIETNAMESE...</span>
+                <span id="home-progress-pct" class="bg-white px-2 py-0.5 border-2 border-ink rounded">0%</span>
+              </div>
+              <div class="w-full h-5 bg-white border-2 border-ink rounded p-0.5 overflow-hidden">
+                <div id="home-progress-fill" class="h-full bg-gradient-to-r from-[#FFB5E8] via-[#B2A4FF] to-[#9AD5FF] transition-all duration-500" style="width: 10%;"></div>
+              </div>
+              <div class="flex items-center justify-between text-xs text-ink/80 font-semibold flex-wrap gap-2">
+                <span>📖 Đã thuộc: <b id="home-learned-count">0/28</b> từ</span>
+                <span>💖 Túi Xinh: <b id="home-fav-count">0</b> từ</span>
+                <span class="myanmar-text">🌸 နေ့စဉ်လေ့လာမှု</span>
+              </div>
+            </div>
+
+            <!-- Quick Launch Purple Pixel Folders -->
+            <div class="space-y-2.5">
+              <div class="font-pixel text-xs text-ink/80">📂 QUICK_LAUNCH_FOLDERS:</div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <button onclick="switchTab('map')" class="pixel-btn bg-white p-3.5 rounded-lg text-left flex items-center gap-3 hover:bg-[#F5F2FF]">
+                  <span class="w-11 h-11 rounded bg-pastelPurple border-2 border-ink flex items-center justify-center text-xl shrink-0">📁</span>
+                  <div>
+                    <div class="font-bold text-sm text-ink">Mapping Myanmar → Việt</div>
+                    <div class="text-xs text-ink/70 myanmar-text">အသံထွက် • SOV⇄SVO • နော်/ạ</div>
+                  </div>
+                </button>
+                <button onclick="switchTab('tones')" class="pixel-btn bg-white p-3.5 rounded-lg text-left flex items-center gap-3 hover:bg-[#FFF0FA]">
+                  <span class="w-11 h-11 rounded bg-pinkBar border-2 border-ink flex items-center justify-center text-xl shrink-0">🎧</span>
+                  <div>
+                    <div class="font-bold text-sm text-ink">6 Thanh Việt ↔ 4 Thanh MM</div>
+                    <div class="text-xs text-ink/70 myanmar-text">အသံနေအသံထား ၆ မျိုး နှိုင်းယှဉ်ချက်</div>
+                  </div>
+                </button>
+                <button onclick="switchTab('vocab')" class="pixel-btn bg-white p-3.5 rounded-lg text-left flex items-center gap-3 hover:bg-[#FFF0FA]">
+                  <span class="w-11 h-11 rounded bg-babyPink border-2 border-ink flex items-center justify-center text-xl shrink-0">💄</span>
+                  <div>
+                    <div class="font-bold text-sm text-ink">Tủ Đồ Làm Đẹp & Lãng Mạn</div>
+                    <div class="text-xs text-ink/70 myanmar-text">အလှအပ၊ ရိုမန်တစ် ဝေါဟာရကတ်များ</div>
+                  </div>
+                </button>
+                <button onclick="switchTab('games')" class="pixel-btn bg-white p-3.5 rounded-lg text-left flex items-center gap-3 hover:bg-[#F0F8FF]">
+                  <span class="w-11 h-11 rounded bg-skyPixel border-2 border-ink flex items-center justify-center text-xl shrink-0">💌</span>
+                  <div>
+                    <div class="font-bold text-sm text-ink">Hội Thoại & Game Ghép SVO</div>
+                    <div class="text-xs text-ink/70 myanmar-text">စကားပြော၊ ဝါကျတည်ဆောက်ဂိမ်း၊ ပို့စကတ်</div>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== TAB 2: MAP_MM_VN.DIR (CORE MAPPING) ==================== -->
+          <section id="tab-map" class="tab-view hidden space-y-5">
+            <!-- Sub-tab Pills -->
+            <div class="flex items-center gap-2 flex-wrap border-b-2 border-dashed border-ink/25 pb-3">
+              <button onclick="switchMapSub('sounds')" data-mapsub="sounds" class="map-sub-btn pixel-btn px-3 py-1.5 rounded text-xs font-bold">✨ 1. Phát Âm (င / ည)</button>
+              <button onclick="switchMapSub('syntax')" data-mapsub="syntax" class="map-sub-btn pixel-btn px-3 py-1.5 rounded text-xs font-bold">🔄 2. Đảo Câu SOV ⇄ SVO</button>
+              <button onclick="switchMapSub('particles')" data-mapsub="particles" class="map-sub-btn pixel-btn px-3 py-1.5 rounded text-xs font-bold">🎀 3. Đại Từ & Hạt Dễ Thương</button>
+            </div>
+
+            <!-- SUB-TAB 1: CONSONANT & SOUND MAPPING -->
+            <div id="map-sub-sounds" class="map-sub-panel space-y-4">
+              <div class="bg-[#F3F0FF] border-2 border-ink rounded-lg p-3.5 text-xs sm:text-sm space-y-1">
+                <div class="font-bold text-ink">🌟 Siêu Năng Lực Của Người Myanmar (မြန်မာလူမျိုးတွေရဲ့ အားသာချက်!)</div>
+                <p class="myanmar-text text-ink/85">
+                  အင်္ဂလိပ်စကားပြောသူတွေအတွက် ခက်တဲ့ <b>ng (င)</b> နဲ့ <b>nh (ည)</b> အသံတွေက မြန်မာစာမှာ နဂိုတည်းက ရှိပြီးသားမို့ ဗီယက်နမ်စာ ပြောရတာ အရမ်းလွယ်ပါတယ်!
+                </p>
+              </div>
+
+              <!-- Superpower Cards -->
+              <div id="sound-superpowers-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+
+              <!-- Small Differences to Watch -->
+              <div class="space-y-2 pt-2">
+                <div class="font-pixel text-xs bg-pinkBar inline-block px-2.5 py-1 border-2 border-ink rounded">⚠️ LƯU Ý NHỎ • သတိထားရမယ့်အသံများ</div>
+                <div id="sound-watch-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+              </div>
+
+              <!-- Writing System Comparison -->
+              <div class="bg-white border-2 border-ink rounded-lg p-4 space-y-2">
+                <div class="font-bold text-sm">📝 Cách Ghép Chữ: Myanmar (Abugida) vs. Tiếng Việt (Latin)</div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                  <div class="bg-[#F6F3FF] p-3 rounded border-2 border-ink">
+                    <div class="font-bold mb-1">🇲🇲 Tiếng Myanmar</div>
+                    <p class="myanmar-text">ဗျည်းအလယ်မှာထားပြီး သရတွေက ဘေးပတ်လည်ဝိုင်းတယ်၊ အသတ် (်) နဲ့ ပိတ်တယ်။</p>
+                  </div>
+                  <div class="bg-[#FFF0FA] p-3 rounded border-2 border-ink">
+                    <div class="font-bold mb-1">🇻🇳 Tiếng Việt</div>
+                    <p class="myanmar-text">ဘယ်ကနေ ညာကို တန်းစီရေးတယ်: <b>Đầu + Nguyên âm + Cuối</b> + အသံနေအသံထားသင်္ကေတ (dấu thanh) ကို သရပေါ်မှာ တင်တယ်။</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUB-TAB 2: INTERACTIVE SOV -> SVO VISUALIZER -->
+            <div id="map-sub-syntax" class="map-sub-panel hidden space-y-4">
+              <div class="bg-[#F3F0FF] border-2 border-ink rounded-lg p-3.5 text-xs sm:text-sm space-y-1">
+                <div class="font-bold">🔄 Đảo Trật Tự Câu: Myanmar (S + O + V) → Tiếng Việt (S + V + O)</div>
+                <p class="myanmar-text text-ink/85">
+                  မြန်မာစာမှာ ကြိယာ (Verb) က နောက်ဆုံးမှာနေပေမယ့် ဗီယက်နမ်စာမှာ <b>ကြိယာ (Verb) က အလယ်</b> ကို ရောက်သွားပါတယ်။ နာမဝိသေသန (Adj) လည်း နာမ်ရဲ့နောက်မှာ နေပါတယ် (ဥပမာ: လှတဲ့ နှုတ်ခမ်းနီ → <b>Son môi đẹp</b>)။
+                </p>
+              </div>
+
+              <!-- Sentence Selector Pills -->
+              <div id="syntax-selector" class="flex flex-wrap gap-2"></div>
+
+              <!-- Animated Swap Stage -->
+              <div class="bg-white border-2 border-ink rounded-lg p-4 sm:p-5 space-y-4 shadow-[3px_3px_0_#B2A4FF]">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                  <span id="syntax-mode-badge" class="font-pixel text-xs px-3 py-1 border-2 border-ink rounded bg-pastelPurple">MODE: MYANMAR (S + O + V)</span>
+                  <button onclick="speakCurrentSyntax(this)" class="pixel-btn px-3 py-1 bg-skyPixel rounded text-xs font-bold">🔊 Nghe tiếng Việt</button>
+                </div>
+
+                <!-- 3 Color-Coded Blocks -->
+                <div id="syntax-blocks-stage" class="grid grid-cols-3 gap-2 sm:gap-3 text-center py-2"></div>
+
+                <!-- Swap Action Button -->
+                <div class="flex justify-center pt-1">
+                  <button onclick="toggleSyntaxOrder()" class="pixel-pill px-6 py-2.5 bg-babyPink font-bold text-sm flex items-center gap-2">
+                    ✨ Biến hình SOV ⇄ SVO
+                  </button>
+                </div>
+
+                <!-- Full Sentence Comparison -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-2 border-t-2 border-dashed border-ink/20 text-xs sm:text-sm">
+                  <div class="bg-[#F6F3FF] p-2.5 rounded border border-ink/30">
+                    <span class="font-bold text-ink/70 block text-[11px]">🇲🇲 Myanmar (S + O + V):</span>
+                    <span id="syntax-full-mm" class="myanmar-text font-bold"></span>
+                  </div>
+                  <div class="bg-[#FFF0FA] p-2.5 rounded border border-ink/30">
+                    <span class="font-bold text-ink/70 block text-[11px]">🇻🇳 Tiếng Việt (S + V + O):</span>
+                    <span id="syntax-full-vn" class="font-bold text-ink"></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SUB-TAB 3: PRONOUNS & CUTE FINAL PARTICLES -->
+            <div id="map-sub-particles" class="map-sub-panel hidden space-y-4">
+              <div class="bg-[#FFF0FA] border-2 border-ink rounded-lg p-3.5 text-xs sm:text-sm space-y-1">
+                <div class="font-bold">🎀 Đại Từ & "Hạt Dễ Thương" Cuối Câu (နာမ်စားနဲ့ ချစ်စရာစကားလုံးလေးများ)</div>
+                <p class="myanmar-text text-ink/85">
+                  မြန်မာစကားမှာ <b>နော် / ရှင့် / လေ</b> ထည့်ပြောရင် ချစ်စရာကောင်းသလို ဗီယက်နမ်စကားမှာလည်း <b>nhé / nha / ạ / nè</b> ထည့်ပြောရင် အရမ်းချစ်စရာကောင်းပြီး ယဉ်ကျေးပါတယ်!
+                </p>
+              </div>
+              <div id="particles-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
+            </div>
+          </section>
+
+          <!-- ==================== TAB 3: TONES.WAV ==================== -->
+          <section id="tab-tones" class="tab-view hidden space-y-5">
+            <div class="bg-[#F3F0FF] border-2 border-ink rounded-lg p-4 space-y-1.5">
+              <h2 class="font-bold text-base sm:text-lg">🎧 6 Thanh Tiếng Việt ↔ 4 Thanh Tiếng Myanmar (အသံ ၄ မျိုး)</h2>
+              <p class="text-xs sm:text-sm myanmar-text text-ink/85">
+                မြန်မာစာကလည်း အသံနေအသံထားရှိတဲ့ ဘာသာစကားမို့ ဗီယက်နမ်အသံ ၆ မျိုးကို နားလည်ရလွယ်ပါတယ်။ အထူးသဖြင့် <b>Thanh Nặng (.)</b> က မြန်မာစာရဲ့ <b>အောက်မြစ် (့)</b> နဲ့ အရမ်းတူပါတယ်!
+              </p>
+            </div>
+
+            <!-- 6 Tone Cards Grid -->
+            <div id="tones-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+
+            <!-- Quick Ear Training Mini-Game -->
+            <div class="bg-white border-2 border-ink rounded-lg p-4 space-y-3 shadow-[3px_3px_0_#9AD5FF]">
+              <div class="flex items-center justify-between flex-wrap gap-2">
+                <div>
+                  <div class="font-pixel text-xs text-ink">🎵 TONE_QUIZ.WAV (+2 ★)</div>
+                  <p class="text-xs myanmar-text text-ink/80">အသံနားထောင်ပြီး ဘယ်အသံနေအသံထားလဲ ရွေးပါ!</p>
+                </div>
+                <button onclick="playToneQuiz(this)" class="pixel-pill px-4 py-1.5 bg-babyPink text-xs font-pixel font-bold">
+                  🔊 NGHE ÂM
+                </button>
+              </div>
+              <div id="tone-quiz-options" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+              <div id="tone-quiz-feedback" class="hidden text-center text-xs font-bold py-2 rounded border-2 border-ink"></div>
+            </div>
+          </section>
+
+          <!-- ==================== TAB 4: TU_DO_XINH.APP ==================== -->
+          <section id="tab-vocab" class="tab-view hidden space-y-4">
+            <!-- Category Filter Tabs -->
+            <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="vocab-cat-bar">
+              <button onclick="setVocabCat('beauty')" data-vcat="beauty" class="vcat-btn pixel-btn shrink-0 px-3 py-1.5 rounded text-xs font-bold">💄 Làm đẹp</button>
+              <button onclick="setVocabCat('romance')" data-vcat="romance" class="vcat-btn pixel-btn shrink-0 px-3 py-1.5 rounded text-xs font-bold">💌 Lãng mạn</button>
+              <button onclick="setVocabCat('cafe')" data-vcat="cafe" class="vcat-btn pixel-btn shrink-0 px-3 py-1.5 rounded text-xs font-bold">☕ Cà phê</button>
+              <button onclick="setVocabCat('cute')" data-vcat="cute" class="vcat-btn pixel-btn shrink-0 px-3 py-1.5 rounded text-xs font-bold">🎀 Dễ thương</button>
+              <button onclick="setVocabCat('saved')" data-vcat="saved" class="vcat-btn pixel-btn shrink-0 px-3 py-1.5 rounded text-xs font-bold">💖 Túi Xinh (<span id="saved-badge-num">0</span>)</button>
+            </div>
+
+            <!-- Empty Saved State -->
+            <div id="vocab-empty" class="hidden bg-white border-2 border-ink rounded-lg p-8 text-center space-y-2">
+              <div class="text-3xl">🎀</div>
+              <div class="font-bold text-sm">Túi Xinh đang trống nè!</div>
+              <p class="text-xs myanmar-text text-ink/70">နှလုံးသားလေးကို နှိပ်ပြီး ကြိုက်တဲ့စကားလုံးတွေ သိမ်းထားလိုက်ပါနော်။</p>
+            </div>
+
+            <!-- 3D Flashcard Deck -->
+            <div id="vocab-deck-wrap" class="max-w-md mx-auto space-y-3.5">
+              <div class="flex items-center justify-between text-xs font-pixel">
+                <span id="vocab-cat-title">BEAUTY.DIR</span>
+                <span id="vocab-counter" class="bg-white px-2.5 py-0.5 border-2 border-ink rounded">1 / 7</span>
+              </div>
+
+              <div id="vocab-flip-card" class="flip-card perspective-1000 w-full h-[355px] cursor-pointer" onclick="flipVocabCard(event)">
+                <div class="flip-inner">
+                  <!-- FRONT -->
+                  <div class="flip-front bg-white border-2 border-ink rounded-lg shadow-[4px_4px_0_#1E182B] flex flex-col justify-between overflow-hidden">
+                    <div class="retro-bar-pink px-3 py-1.5 flex items-center justify-between">
+                      <span class="font-pixel text-[10px]">CARD_FRONT.PNG</span>
+                      <button id="vocab-fav-btn" onclick="toggleFavCurrent(event)" class="text-base leading-none hover:scale-125 transition" title="Lưu vào Túi Xinh">🤍</button>
+                    </div>
+                    <div class="p-5 text-center space-y-2.5 my-auto">
+                      <div id="vc-emoji" class="text-5xl">💄</div>
+                      <h3 id="vc-vi" class="text-3xl font-bold text-ink">Son môi</h3>
+                      <div id="vc-syl" class="inline-block px-3 py-0.5 bg-[#F3F0FF] border-2 border-ink rounded-full text-xs font-semibold">Son • môi</div>
+                      <div class="flex items-center justify-center gap-2 pt-2">
+                        <button onclick="speakVocabCurrent(1.0, event, this)" class="pixel-pill px-4 py-1.5 bg-babyPink text-xs font-bold">🔊 1.0x</button>
+                        <button onclick="speakVocabCurrent(0.7, event, this)" class="pixel-pill px-3.5 py-1.5 bg-skyPixel text-xs font-bold">🐢 0.7x</button>
+                      </div>
+                    </div>
+                    <div class="text-center py-2 bg-[#F8F6FF] border-t-2 border-ink text-[11px] font-semibold">
+                      ✨ Chạm vào thẻ để lật xem nghĩa Myanmar
+                    </div>
+                  </div>
+
+                  <!-- BACK -->
+                  <div class="flip-back bg-[#FFF9FD] border-2 border-ink rounded-lg shadow-[4px_4px_0_#B2A4FF] flex flex-col justify-between overflow-hidden">
+                    <div class="retro-bar-silver px-3 py-1.5 flex items-center justify-between">
+                      <span class="font-pixel text-[10px]">MEANING_MM.TXT</span>
+                      <span id="vc-back-vi" class="text-xs font-bold">Son môi</span>
+                    </div>
+                    <div class="p-4 text-center space-y-1.5">
+                      <h4 id="vc-mm" class="text-2xl font-bold myanmar-text text-ink">နှုတ်ခမ်းနီ</h4>
+                      <div id="vc-mm-phon" class="text-xs text-ink/80 myanmar-text bg-pinkBar/60 inline-block px-2.5 py-0.5 rounded border border-ink/40"></div>
+                      <div id="vc-en" class="text-xs font-semibold text-ink/70">Lipstick</div>
+                    </div>
+                    <div class="mx-4 bg-white border-2 border-ink rounded p-3 text-left space-y-1">
+                      <div class="flex items-center justify-between">
+                        <span class="font-pixel text-[10px] text-ink/70">EXAMPLE:</span>
+                        <button onclick="speakVocabExample(event, this)" class="pixel-btn px-2 py-0.5 bg-skyPixel rounded text-[10px] font-bold">🔊 Nghe</button>
+                      </div>
+                      <p id="vc-ex-vi" class="text-xs font-bold text-ink"></p>
+                      <p id="vc-ex-mm" class="text-xs myanmar-text text-ink/75"></p>
+                    </div>
+                    <div class="p-3">
+                      <button id="vocab-learned-btn" onclick="toggleLearnedCurrent(event)" class="pixel-btn w-full py-2 rounded font-bold text-xs">
+                        ★ Đánh dấu đã thuộc (+2 ★)
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Controls -->
+              <div class="flex items-center justify-between gap-2">
+                <button onclick="prevVocab()" class="pixel-btn flex-1 py-2 bg-white rounded text-xs font-pixel">← PREV</button>
+                <button onclick="flipVocabCard()" class="pixel-btn px-4 py-2 bg-pinkBar rounded text-xs font-pixel">FLIP</button>
+                <button onclick="nextVocab()" class="pixel-btn flex-1 py-2 bg-white rounded text-xs font-pixel">NEXT →</button>
+              </div>
+            </div>
+          </section>
+
+          <!-- ==================== TAB 5: LOVE_MAIL.EXE ==================== -->
+          <section id="tab-games" class="tab-view hidden space-y-4">
+            <!-- Sub-tabs -->
+            <div class="flex items-center gap-2 flex-wrap border-b-2 border-dashed border-ink/25 pb-3">
+              <button onclick="switchGameSub('chat')" data-gsub="chat" class="game-sub-btn pixel-btn px-3 py-1.5 rounded text-xs font-bold">💬 1. Hội Thoại</button>
+              <button onclick="switchGameSub('svo')" data-gsub="svo" class="game-sub-btn pixel-btn px-3 py-1.5 rounded text-xs font-bold">🧩 2. Game Ghép SVO</button>
+              <button onclick="switchGameSub('card')" data-gsub="card" class="game-sub-btn pixel-btn px-3 py-1.5 rounded text-xs font-bold">💌 3. Tạo Thiệp Pixel</button>
+            </div>
+
+            <!-- SUB 1: RETRO CHAT MESSENGER -->
+            <div id="game-sub-chat" class="game-sub-panel space-y-3">
+              <div class="flex items-center gap-2 flex-wrap">
+                <button onclick="startChat('lipstick')" id="chat-pick-lipstick" class="pixel-btn px-3 py-1.5 rounded text-xs font-bold bg-pinkBar">💄 Chọn Màu Son</button>
+                <button onclick="startChat('sunset')" id="chat-pick-sunset" class="pixel-btn px-3 py-1.5 rounded text-xs font-bold bg-white">🌅 Hẹn Hò Hoàng Hôn</button>
+                <button onclick="startChat(currentChatId)" class="pixel-btn ml-auto px-3 py-1.5 rounded text-xs font-pixel bg-silverBar">🔄 RESET</button>
+              </div>
+
+              <div class="bg-white border-2 border-ink rounded-lg overflow-hidden">
+                <div id="chat-log" class="p-3.5 space-y-3 min-h-[240px] max-h-[340px] overflow-y-auto bg-[#FAF8FF]"></div>
+                <div id="chat-choices" class="p-3 bg-white border-t-2 border-ink space-y-2"></div>
+              </div>
+            </div>
+
+            <!-- SUB 2: SVO SENTENCE BUILDER GAME -->
+            <div id="game-sub-svo" class="game-sub-panel hidden space-y-4">
+              <div class="bg-[#F3F0FF] border-2 border-ink rounded-lg p-4 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="font-pixel text-xs">BUILD_SVO_GAME (+3 ★)</span>
+                  <span id="svo-game-progress" class="font-pixel text-xs bg-white px-2 py-0.5 border-2 border-ink rounded">1 / 6</span>
+                </div>
+                <div class="text-xs text-ink/75">Ghép các từ tiếng Việt theo đúng trật tự <b>S + V + O</b> từ câu tiếng Myanmar sau:</div>
+                <div id="svo-prompt-mm" class="text-lg font-bold myanmar-text text-ink bg-white p-3 rounded border-2 border-ink"></div>
+              </div>
+
+              <!-- Answer Drop Zone -->
+              <div class="bg-white border-2 border-ink rounded-lg p-3 min-h-[64px] flex flex-wrap items-center gap-2" id="svo-answer-zone">
+                <span class="text-xs text-ink/45 italic">Chạm vào các thẻ từ bên dưới để ghép câu...</span>
+              </div>
+
+              <!-- Scrambled Word Tiles -->
+              <div class="flex flex-wrap gap-2" id="svo-tile-bank"></div>
+
+              <div class="flex items-center gap-2">
+                <button onclick="checkSvoAnswer()" class="pixel-pill px-5 py-2 bg-babyPink font-pixel text-xs font-bold">✓ CHECK!</button>
+                <button onclick="resetSvoAttempt()" class="pixel-btn px-4 py-2 bg-white rounded font-pixel text-xs">↺ CLEAR</button>
+                <button onclick="nextSvoQuestion()" class="pixel-btn ml-auto px-4 py-2 bg-skyPixel rounded font-pixel text-xs">NEXT →</button>
+              </div>
+              <div id="svo-feedback" class="hidden p-3 rounded border-2 border-ink text-xs font-bold"></div>
+            </div>
+
+            <!-- SUB 3: PIXEL POSTCARD MAKER -->
+            <div id="game-sub-card" class="game-sub-panel hidden space-y-4">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Controls -->
+                <div class="space-y-3">
+                  <div class="font-bold text-xs">1. Chọn câu ngọt ngào để thêm vào thiệp:</div>
+                  <div id="pc-chips" class="flex flex-wrap gap-1.5"></div>
+                  <button onclick="clearPostcard()" class="text-xs underline font-semibold text-ink/70 hover:text-ink">Xóa nội dung thiệp</button>
+                </div>
+
+                <!-- Live Retro Postcard -->
+                <div class="space-y-2.5">
+                  <div class="retro-win-soft overflow-hidden">
+                    <div class="retro-bar-pink px-3 py-1.5 flex items-center justify-between">
+                      <span class="font-pixel text-[10px]">LOVE_NOTE.TXT</span>
+                      <span class="text-xs">🎀✨</span>
+                    </div>
+                    <div class="p-4 min-h-[165px] flex flex-col justify-between bg-[#FFF9FD]">
+                      <div class="space-y-1.5 my-auto text-center">
+                        <p id="pc-vi" class="font-bold text-sm sm:text-base text-ink"></p>
+                        <p id="pc-mm" class="text-xs myanmar-text text-ink/75"></p>
+                      </div>
+                      <div class="text-right font-pixel text-[10px] text-ink/60 pt-2">FROM: XINH_VIET.OS 💖</div>
+                    </div>
+                  </div>
+                  <div class="flex gap-2">
+                    <button onclick="speakPostcard(this)" class="pixel-btn flex-1 py-2 bg-skyPixel rounded text-xs font-bold">🔊 Nghe thiệp</button>
+                    <button onclick="copyPostcard()" class="pixel-btn flex-1 py-2 bg-babyPink rounded text-xs font-bold">📋 Sao chép</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ==================== RIGHT SIDEBAR: COMPANION WIDGETS (4 cols on lg) ==================== -->
+    <aside class="lg:col-span-4 space-y-5 lg:pt-5">
+
+      <!-- WIDGET 1: LOVE LETTER POPUP (!!!) -->
+      <div class="retro-win overflow-hidden">
+        <div class="retro-bar-silver px-3 py-1.5 flex items-center justify-between">
+          <span class="font-pixel text-xs font-bold">!!!</span>
+          <div class="flex items-center gap-1">
+            <button onclick="nextLoveLetter()" class="win-ctrl-box bg-skyPixel" title="Thư tiếp theo">✓</button>
+            <button onclick="nextLoveLetter()" class="win-ctrl-box bg-pinkBar" title="Đổi thư khác">×</button>
+          </div>
+        </div>
+        <div class="p-4 space-y-3 bg-white">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <!-- Pixel Envelope Mini -->
+              <svg class="w-8 h-6" viewBox="0 0 32 24" fill="none">
+                <rect x="1" y="1" width="30" height="22" rx="2" fill="#FFF9FD" stroke="#1E182B" stroke-width="2"/>
+                <path d="M2 2L16 13L30 2" stroke="#1E182B" stroke-width="2"/>
+                <circle cx="16" cy="13" r="3.5" fill="#FFB5E8" stroke="#1E182B" stroke-width="1.5"/>
+              </svg>
+              <span class="font-pixel text-[11px]">DAILY_LOVE.MSG</span>
+            </div>
+            <button onclick="speakLoveLetter(this)" class="pixel-btn px-2.5 py-1 bg-pinkBar rounded text-xs font-bold">🔊</button>
+          </div>
+          <div class="bg-[#FFF9FD] border-2 border-ink rounded p-3 space-y-1">
+            <p id="ll-vi" class="font-bold text-sm text-ink"></p>
+            <p id="ll-mm" class="text-xs myanmar-text text-ink/80"></p>
+          </div>
+          <div class="flex items-center justify-between text-[11px] text-ink/65">
+            <span class="font-semibold">Nhấn [✓] để mở thư mới</span>
+            <!-- Pixel Cursor -->
+            <svg class="w-4 h-4" viewBox="0 0 16 16" fill="none">
+              <path d="M2 1L13 8L8 9.5L10.5 14L8.5 15L6 10.5L2 13V1Z" fill="#FFFFFF" stroke="#1E182B" stroke-width="1.6"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- WIDGET 2: 3-CIRCLE STACKED MOOD TRACKER -->
+      <div class="retro-win overflow-hidden">
+        <div class="retro-bar-pink px-3 py-1.5 flex items-center justify-between">
+          <span class="font-pixel text-xs font-bold">MOOD_TODAY.APP</span>
+          <div class="flex items-center gap-1">
+            <span class="win-ctrl-box">✓</span>
+            <span class="win-ctrl-box">×</span>
+          </div>
+        </div>
+        <div class="p-4 bg-white flex items-center gap-4">
+          <!-- 3 Stacked Pixel Faces -->
+          <div class="flex flex-col items-center -space-y-1.5 shrink-0">
+            <!-- Top: Sleepy/Tired Grey -->
+            <button onclick="setMood('tired')" id="mood-btn-tired" class="w-11 h-11 rounded-full border-2 border-ink bg-[#B8B5C8] flex flex-col items-center justify-center hover:scale-105 transition" title="Hơi mệt">
+              <div class="flex gap-2 mb-0.5"><span class="w-1.5 h-1.5 rounded-full bg-ink"></span><span class="w-1.5 h-1.5 rounded-full bg-ink"></span></div>
+              <div class="w-3 h-1.5 border-t-2 border-ink rounded-t-full"></div>
+            </button>
+            <!-- Middle: Happy Lavender -->
+            <button onclick="setMood('happy')" id="mood-btn-happy" class="w-11 h-11 rounded-full border-2 border-ink bg-pastelPurple flex flex-col items-center justify-center hover:scale-105 transition z-10" title="Vui vẻ">
+              <div class="flex gap-2 mb-0.5"><span class="w-1.5 h-1.5 rounded-full bg-ink"></span><span class="w-1.5 h-1.5 rounded-full bg-ink"></span></div>
+              <div class="w-3 h-1.5 border-b-2 border-ink rounded-b-full"></div>
+            </button>
+            <!-- Bottom: Missing You Grey -->
+            <button onclick="setMood('miss')" id="mood-btn-miss" class="w-11 h-11 rounded-full border-2 border-ink bg-[#C5C2D6] flex flex-col items-center justify-center hover:scale-105 transition" title="Nhớ quá">
+              <div class="flex gap-2 mb-0.5"><span class="w-1.5 h-1.5 rounded-full bg-ink"></span><span class="w-1.5 h-1.5 rounded-full bg-ink"></span></div>
+              <div class="w-2.5 h-0.5 bg-ink"></div>
+            </button>
+          </div>
+
+          <!-- Mood Text -->
+          <div class="space-y-1 flex-1">
+            <div class="text-[11px] font-pixel text-ink/60">TÂM TRẠNG HÔM NAY:</div>
+            <div id="mood-title-vi" class="font-bold text-base text-ink">Vui vẻ 🌸</div>
+            <div id="mood-title-mm" class="text-xs myanmar-text text-ink/80">ပျော်တယ်</div>
+            <button onclick="speakMood(this)" class="pixel-btn mt-1 px-2.5 py-0.5 bg-[#F3F0FF] rounded text-[11px] font-bold">🔊 Nghe</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- WIDGET 3: BUNNY MASCOT WINDOW (Bé Thỏ Xinh) -->
+      <div class="retro-win overflow-hidden relative">
+        <div class="retro-bar-silver px-3 py-1.5 flex items-center justify-between">
+          <span class="font-pixel text-xs font-bold">BE_THO_XINH.EXE</span>
+          <div class="flex items-center gap-1">
+            <span class="win-dot"></span>
+            <span class="win-dot bg-pinkBar"></span>
+          </div>
+        </div>
+        <div class="p-4 bg-white text-center space-y-2.5 relative">
+          <!-- Cute Pastel Purple Pixel Bunny SVG -->
+          <div class="flex justify-center">
+            <svg class="w-20 h-20" viewBox="0 0 64 64" fill="none">
+              <!-- Left Ear -->
+              <path d="M18 32L14 10C14 6 22 6 24 14L27 28" fill="#B2A4FF" stroke="#1E182B" stroke-width="2.4"/>
+              <path d="M18 26L17 13C17 11 20 11 21 15L23 25" fill="#FFC8EE"/>
+              <!-- Right Ear -->
+              <path d="M46 32L50 10C50 6 42 6 40 14L37 28" fill="#B2A4FF" stroke="#1E182B" stroke-width="2.4"/>
+              <path d="M46 26L47 13C47 11 44 11 43 15L41 25" fill="#FFC8EE"/>
+              <!-- Head -->
+              <ellipse cx="32" cy="40" rx="16" ry="13" fill="#B2A4FF" stroke="#1E182B" stroke-width="2.4"/>
+              <!-- Eyes -->
+              <ellipse cx="25" cy="39" rx="2.8" ry="3.5" fill="#1E182B"/>
+              <circle cx="24" cy="37.8" r="1" fill="#FFFFFF"/>
+              <ellipse cx="39" cy="39" rx="2.8" ry="3.5" fill="#1E182B"/>
+              <circle cx="38" cy="37.8" r="1" fill="#FFFFFF"/>
+              <!-- Blush -->
+              <ellipse cx="20" cy="43" rx="2.5" ry="1.5" fill="#FFB5E8"/>
+              <ellipse cx="44" cy="43" rx="2.5" ry="1.5" fill="#FFB5E8"/>
+              <!-- Cute Nose/Mouth -->
+              <path d="M30 42L32 44L34 42" stroke="#1E182B" stroke-width="1.8" stroke-linecap="round"/>
+              <!-- Sparkles -->
+              <path d="M8 28L9 31L12 32L9 33L8 36L7 33L4 32L7 31L8 28Z" fill="#1E182B"/>
+              <path d="M56 26L57 29L60 30L57 31L56 34L55 31L52 30L55 29L56 26Z" fill="#1E182B"/>
+            </svg>
+          </div>
+
+          <div class="bg-[#FFF9FD] border-2 border-ink rounded p-2.5 text-left space-y-1">
+            <p id="bunny-tip-vi" class="text-xs font-bold text-ink"></p>
+            <p id="bunny-tip-mm" class="text-[11px] myanmar-text text-ink/80"></p>
+          </div>
+
+          <button onclick="nextBunnyTip()" class="pixel-pill px-7 py-1 bg-babyPink font-pixel text-xs font-bold">
+            OK!
+          </button>
+
+          <!-- Tiny Blue Pixel Flower Accent -->
+          <svg class="absolute bottom-2 right-2 w-8 h-8 pointer-events-none" viewBox="0 0 32 32" fill="none">
+            <path d="M16 18V30" stroke="#1E182B" stroke-width="2.2"/>
+            <circle cx="16" cy="10" r="4" fill="#9AD5FF" stroke="#1E182B" stroke-width="1.8"/>
+            <circle cx="11" cy="14" r="4" fill="#9AD5FF" stroke="#1E182B" stroke-width="1.8"/>
+            <circle cx="21" cy="14" r="4" fill="#9AD5FF" stroke="#1E182B" stroke-width="1.8"/>
+            <circle cx="16" cy="14" r="3" fill="#FFF9FD" stroke="#1E182B" stroke-width="1.8"/>
+          </svg>
+        </div>
+      </div>
+
+    </aside>
+  </main>
+
+  <!-- ==================== JAVASCRIPT ==================== -->
+  <script>
+    /* ============================================================
+       1. DATA DEFINITIONS
+       ============================================================ */
+    const LOVE_LETTERS = [
+      { vi: 'Hôm nay em xinh như một bông hoa vậy! 🌸', mm: 'ဒီနေ့ နင်က ပန်းလေးတစ်ပွင့်လိုပဲ အရမ်းလှတယ်!' },
+      { vi: 'Đừng quên bôi kem chống nắng nhé công chúa! ☀️', mm: 'နေရောင်ကာခရင်မ် လိမ်းဖို့ မမေ့နဲ့နော် မင်းသမီးလေး!' },
+      { vi: 'Nụ cười của em dễ thương lắm luôn đó! 💖', mm: 'နင့်အပြုံးလေးက အရမ်းချစ်စရာကောင်းတာပဲ!' },
+      { vi: 'Mỗi ngày học một chút tiếng Việt, em giỏi lắm! ✨', mm: 'နေ့တိုင်း ဗီယက်နမ်စာ နည်းနည်းစီလေ့လာနေတာ အရမ်းတော်တယ်!' },
+      { vi: 'Chúc em một ngày ngọt ngào như trà sữa nhé! 🧋', mm: 'နို့လက်ဖက်ရည်လို ချိုမြိန်တဲ့နေ့လေး ဖြစ်ပါစေနော်!' }
+    ];
+
+    const MOOD_DATA = {
+      happy: { vi: 'Vui vẻ 🌸', mm: 'ပျော်တယ်', say: 'Hôm nay mình rất vui vẻ!', tipVi: 'Tâm trạng vui vẻ học tiếng Việt siêu nhanh luôn! Cố lên nhé! 💖', tipMm: 'ပျော်ရွှင်နေတဲ့အချိန် ဗီယက်နမ်စာသင်ရတာ အရမ်းမြန်တယ်! ကြိုးစားထားနော်!' },
+      tired: { vi: 'Hơi mệt 🧸', mm: 'ပင်ပန်းတယ်', say: 'Hôm nay mình hơi mệt một chút.', tipVi: 'Đắp mặt nạ dưỡng da, nghe nhạc nhẹ rồi học 2 từ thôi nha! 🧖‍♀️', tipMm: 'မျက်နှာပေါင်းတင်ကပ်ခွာလေးကပ်ပြီး စကားလုံး ၂ လုံးလောက်ပဲ အေးအေးဆေးဆေး လေ့လာမယ်နော်!' },
+      miss:  { vi: 'Nhớ quá 💌', mm: 'လွမ်းတယ်', say: 'Hôm nay mình nhớ quá đi!', tipVi: 'Thử gửi một tấm thiệp pixel tiếng Việt trong mục LOVE_MAIL nhé! 💌', tipMm: 'LOVE_MAIL ထဲမှာ ဗီယက်နမ်စာ ပို့စကတ်လေးလုပ်ပြီး ပို့လိုက်ပါလား!' }
+    };
+
+    const BUNNY_TIPS = [
+      { vi: 'Mẹo nhỏ: Người Myanmar có sẵn âm "ng" (င) và "nh" (ည) nên đọc "ngon", "nhớ" siêu chuẩn!', mm: 'အကြံပြုချက်: မြန်မာမှာ င နဲ့ ည ရှိပြီးသားမို့ ngon နဲ့ nhớ ကို အလွယ်တကူ ထွက်နိုင်တယ်!' },
+      { vi: 'Mẹo nhỏ: Thêm "nhé / nha" (နော်) vào cuối câu tiếng Việt sẽ nghe cực kỳ dễ thương!', mm: 'အကြံပြုချက်: ဝါကျအဆုံးမှာ nhé / nha (နော်) ထည့်ပြောရင် အရမ်းချစ်စရာကောင်းတယ်!' },
+      { vi: 'Mẹo nhỏ: Tiếng Myanmar là S-O-V, còn tiếng Việt đảo thành S-V-O nhé!', mm: 'အကြံပြုချက်: မြန်မာက S-O-V ဖြစ်ပြီး ဗီယက်နမ်က S-V-O ဖြစ်သွားတယ်နော်!' },
+      { vi: 'Mẹo nhỏ: Thanh Nặng (.) trong tiếng Việt giống hệt dấu nặng အောက်မြစ် (့) của Myanmar!', mm: 'အကြံပြုချက်: ဗီယက်နမ် Thanh Nặng (.) က မြန်မာ အောက်မြစ် (့) နဲ့ အရမ်းတူတယ်!' }
+    ];
+
+    const SOUND_SUPERPOWERS = [
+      { vn: 'ng / ngh', mm: 'င', badge: 'SUPERPOWER', desc: 'Người Myanmar đọc được င ở đầu từ nên ng tiếng Việt cực dễ!', examples: [{ w: 'ngon', m: 'အရသာရှိတယ်' }, { w: 'ngủ', m: 'အိပ်တယ်' }, { w: 'người yêu', m: 'ချစ်သူ' }] },
+      { vn: 'nh', mm: 'ည', badge: 'SUPERPOWER', desc: 'Giống hệt âm ည mềm mại trong tiếng Myanmar.', examples: [{ w: 'nhớ', m: 'လွမ်းတယ်' }, { w: 'nhà', m: 'အိမ်' }, { w: 'nhẹ nhàng', m: 'နူးညံ့တယ်' }] },
+      { vn: 't  vs  th', mm: 'တ  vs  ထ', badge: 'CẶP BẬT HƠI', desc: 'Cặp không bật hơi (t ↔ တ) và bật hơi (th ↔ ထ) giống hệt Myanmar!', examples: [{ w: 'tóc', m: 'ဆံပင်' }, { w: 'thích', m: 'ကြိုက်တယ်' }] },
+      { vn: 'c / k  vs  kh', mm: 'က  vs  ခ', badge: 'CẶP BẬT HƠI', desc: 'c/k giống က, còn kh giống ခ (nhẹ hơi ở cổ họng).', examples: [{ w: 'kem', m: 'ခရင်မ်' }, { w: 'khỏe', m: 'နေကောင်းတယ်' }] },
+      { vn: 'm, n, l, h, b, đ', mm: 'မ, န, လ, ဟ, ဗ, ဒ', badge: 'QUEN THUỘC', desc: 'Các phụ âm cơ bản gần như tương đương 100% với tiếng Myanmar.', examples: [{ w: 'môi', m: 'နှုတ်ခမ်း' }, { w: 'đẹp', m: 'လှတယ်' }, { w: 'hoa', m: 'ပန်း' }] }
+    ];
+
+    const SOUND_WATCH = [
+      { vn: 'd / gi', mm: 'z (Bắc) / ယ (Nam)', desc: 'Miền Bắc đọc như "z", miền Nam đọc mềm như ယ (y).', ex: 'dễ thương', exMm: 'ချစ်စရာကောင်းတယ်' },
+      { vn: 'ph', mm: 'f (nhẹ hơn ဖ)', desc: 'Răng trên chạm nhẹ môi dưới tạo âm "f", dịu hơn ဖ.', ex: 'phấn má', exMm: 'ပါးနီ' },
+      { vn: 'tr / ch', mm: 'ချ (mềm)', desc: 'Đọc gần giống âm ချ nhẹ nhàng, không bật hơi quá mạnh.', ex: 'trà sữa', exMm: 'နို့လက်ဖက်ရည်' }
+    ];
+
+    const SYNTAX_SENTENCES = [
+      { id: 0, sMm: 'ကျွန်မ', oMm: 'နှုတ်ခမ်းနီ', vMm: 'ကြိုက်တယ်', sVn: 'Em', vVn: 'thích', oVn: 'son môi', fullMm: 'ကျွန်မ နှုတ်ခမ်းနီ ကြိုက်တယ်', fullVn: 'Em thích son môi' },
+      { id: 1, sMm: 'ကျွန်မ', oMm: 'ကော်ဖီ', vMm: 'သောက်တယ်', sVn: 'Em', vVn: 'uống', oVn: 'cà phê', fullMm: 'ကျွန်မ ကော်ဖီ သောက်တယ်', fullVn: 'Em uống cà phê' },
+      { id: 2, sMm: 'ကျွန်မ', oMm: 'နင့်ကို', vMm: 'လွမ်းတယ်', sVn: 'Em', vVn: 'nhớ', oVn: 'anh', fullMm: 'ကျွန်မ နင့်ကို လွမ်းတယ်', fullVn: 'Em nhớ anh' },
+      { id: 3, sMm: 'ကျွန်မ', oMm: 'ပန်း', vMm: 'ဝယ်တယ်', sVn: 'Em', vVn: 'mua', oVn: 'hoa', fullMm: 'ကျွန်မ ပန်း ဝယ်တယ်', fullVn: 'Em mua hoa' },
+      { id: 4, sMm: 'ဒီအရောင်', oMm: 'အရမ်း', vMm: 'လှတယ်', sVn: 'Màu này', vVn: 'rất', oVn: 'đẹp', fullMm: 'ဒီအရောင် အရမ်း လှတယ်', fullVn: 'Màu này rất đẹp' },
+      { id: 5, sMm: 'ကျွန်မ', oMm: 'ဗီယက်နမ်စကား', vMm: 'သင်နေတယ်', sVn: 'Em', vVn: 'đang học', oVn: 'tiếng Việt', fullMm: 'ကျွန်မ ဗီယက်နမ်စကား သင်နေတယ်', fullVn: 'Em đang học tiếng Việt' }
+    ];
+
+    const PARTICLES_DATA = [
+      { mm: 'ကျွန်မ', vn: 'Em / Mình', type: 'Đại từ', desc: 'Dùng "Em" khi nói dễ thương/lãng mạn, "Mình" với bạn bè.', exVi: 'Em thích màu hồng!', exMm: 'ကျွန်မ ပန်းရောင်ကြိုက်တယ်!' },
+      { mm: 'အစ်ကို (Ko)', vn: 'Anh', type: 'Đại từ', desc: 'Gọi anh trai hoặc người thương lớn tuổi hơn.', exVi: 'Anh ăn cơm chưa?', exMm: 'အစ်ကို ထမင်းစားပြီးပြီလား?' },
+      { mm: 'အစ်မ (Ma)', vn: 'Chị', type: 'Đại từ', desc: 'Gọi chị gái hoặc chị nhân viên tiệm mỹ phẩm.', exVi: 'Chị ơi, son này đẹp quá!', exMm: 'အစ်မရေ၊ ဒီနှုတ်ခမ်းနီ အရမ်းလှတယ်!' },
+      { mm: 'နော် (naw)', vn: 'nhé / nha', type: 'Hạt dễ thương', desc: 'Thêm cuối câu để rủ rê, dặn dò siêu ngọt ngào.', exVi: 'Đi cà phê nha!', exMm: 'ကော်ဖီသွားသောက်မယ်နော်!' },
+      { mm: 'ရှင့် / ပါ (shint)', vn: 'ạ', type: 'Lịch sự', desc: 'Thêm cuối câu để nói chuyện lễ phép, dịu dàng.', exVi: 'Cảm ơn ạ!', exMm: 'ကျေးဇူးတင်ပါတယ်ရှင့်!' },
+      { mm: 'လေ (lay)', vn: 'nè / đó', type: 'Hạt dễ thương', desc: 'Nhấn mạnh cảm xúc dễ thương, thân mật.', exVi: 'Xinh quá nè!', exMm: 'အရမ်းလှတာပဲလေ!' },
+      { mm: 'ဟယ် / အိုး', vn: 'Ơi / Trời ơi', type: 'Cảm thán', desc: 'Dùng để gọi ai đó hoặc bày tỏ sự ngạc nhiên.', exVi: 'Anh ơi! Trời ơi đẹp quá!', exMm: 'အစ်ကိုရေ! အိုး အရမ်းလှတာပဲ!' }
+    ];
+
+    const TONES_DATA = [
+      { id: 'ngang', name: 'Ngang', mark: '(không dấu)', word: 'hoa', pair: 'ma', color: '#B2A4FF', path: 'M 10 38 L 130 38', mmMap: 'အသံညီ (မာ ထက် နည်းနည်းပိုပေါ့ပါး)', desc: 'Êm ái, đi ngang nhẹ nhàng.' },
+      { id: 'huyen', name: 'Huyền', mark: '( ` )', word: 'hồng', pair: 'mà', color: '#8E84C8', path: 'M 10 35 Q 70 46 130 62', mmMap: 'အသံနိမ့် (မာ — အောက်ကိုဖြည်းဖြည်းလျှော)', desc: 'Trầm, thư giãn, hạ giọng nhẹ.' },
+      { id: 'sac', name: 'Sắc', mark: '( ´ )', word: 'tóc', pair: 'má', color: '#FF85C0', path: 'M 10 56 Q 70 36 130 12', mmMap: 'အသံမြင့် (မား — အပေါ်ကို မြန်မြန်တက်)', desc: 'Tươi sáng, đi lên rõ ràng.' },
+      { id: 'nang', name: 'Nặng', mark: '( . )', word: 'đẹp', pair: 'mạ', color: '#1E182B', path: 'M 10 46 Q 50 64 85 68', mmMap: 'အောက်မြစ် (့) နဲ့ အရမ်းတူ! (မ့)', desc: 'Ngắn, nặng, ngắt gọn — giống dấu ့ Myanmar!' },
+      { id: 'hoi', name: 'Hỏi', mark: '( ̉ )', word: 'đỏ', pair: 'mả', color: '#5AA9E6', path: 'M 10 38 Q 60 68 130 34', mmMap: 'အသံအသစ်: အောက်ချပြီး ပြန်ကွေးတက်', desc: 'Hạ xuống rồi uốn nhẹ lên như câu hỏi.' },
+      { id: 'nga', name: 'Ngã', mark: '( ~ )', word: 'mỹ', pair: 'mã', color: '#D47AE8', path: 'M 10 42 Q 48 54 68 38 Q 98 20 130 12', mmMap: 'အလယ်မှာ (့) လို ခဏဖြတ်ပြီး အပေါ်တက်', desc: 'Ngắt nhẹ ở giữa rồi vút cao lên.' }
+    ];
+
+    const VOCAB_LIST = [
+      // BEAUTY (7)
+      { id: 'b1', cat: 'beauty', emoji: '💄', vi: 'Son môi', syl: 'Son • môi', mm: 'နှုတ်ခမ်းနီ', phon: 'ဆွန် မွိုင်', en: 'Lipstick', exVi: 'Màu son môi này xinh quá!', exMm: 'ဒီနှုတ်ခမ်းနီအရောင်လေး အရမ်းလှတာပဲ!' },
+      { id: 'b2', cat: 'beauty', emoji: '☀️', vi: 'Kem chống nắng', syl: 'Kem • chống • nắng', mm: 'နေရောင်ကာခရင်မ်', phon: 'ကမ် ချုန်း နန်း', en: 'Sunscreen', exVi: 'Nhớ bôi kem chống nắng nha!', exMm: 'နေရောင်ကာခရင်မ် လိမ်းဖို့ မမေ့နဲ့နော်!' },
+      { id: 'b3', cat: 'beauty', emoji: '🧴', vi: 'Kem dưỡng ẩm', syl: 'Kem • dưỡng • ẩm', mm: 'အစိုဓာတ်ထိန်းခရင်မ်', phon: 'ကမ် ဇွန်း အမ်', en: 'Moisturizer', exVi: 'Em bôi kem dưỡng ẩm mỗi tối.', exMm: 'ညတိုင်း အစိုဓာတ်ထိန်းခရင်မ် လိမ်းတယ်။' },
+      { id: 'b4', cat: 'beauty', emoji: '🌸', vi: 'Nước hoa', syl: 'Nước • hoa', mm: 'ရေမွှေး', phon: 'နွတ် ဟွာ', en: 'Perfume', exVi: 'Nước hoa này thơm dịu quá!', exMm: 'ဒီရေမွှေးက နူးနူးညံ့ညံ့နဲ့ အရမ်းမွှေးတယ်!' },
+      { id: 'b5', cat: 'beauty', emoji: '🧖‍♀️', vi: 'Mặt nạ dưỡng da', syl: 'Mặt • nạ • dưỡng • da', mm: 'မျက်နှာပေါင်းတင်ကပ်ခွာ', phon: 'မတ် နာ့ ဇွန်း ဇာ', en: 'Sheet mask', exVi: 'Đắp mặt nạ dưỡng da rất thích.', exMm: 'မျက်နှာပေါင်းတင်ကပ်ခွာ ကပ်ရတာ အရမ်းကြိုက်တယ်။' },
+      { id: 'b6', cat: 'beauty', emoji: '🪞', vi: 'Phấn má hồng', syl: 'Phấn • má • hồng', mm: 'ပါးနီ', phon: 'ဖန်း မား ဟုန်', en: 'Pink blush', exVi: 'Phấn má hồng nhìn dễ thương lắm.', exMm: 'ပါးနီလေးက အရမ်းချစ်စရာကောင်းတယ်။' },
+      { id: 'b7', cat: 'beauty', emoji: '✨', vi: 'Da mịn màng', syl: 'Da • mịn • màng', mm: 'အသားအရေ ချောမွေ့သည်', phon: 'ဇာ မင့် မန်', en: 'Smooth skin', exVi: 'Da em hôm nay mịn màng quá!', exMm: 'ဒီနေ့ အသားအရေ အရမ်းချောမွေ့နေတယ်!' },
+
+      // ROMANCE (7)
+      { id: 'r1', cat: 'romance', emoji: '🧸', vi: 'Dễ thương', syl: 'Dễ • thương', mm: 'ချစ်စရာကောင်းသည်', phon: 'ဇေး ထွန်း', en: 'Cute / Adorable', exVi: 'Cậu dễ thương quá đi!', exMm: 'နင်က အရမ်းချစ်စရာကောင်းတာပဲ!' },
+      { id: 'r2', cat: 'romance', emoji: '🌹', vi: 'Hoa hồng', syl: 'Hoa • hồng', mm: 'နှင်းဆီပန်း', phon: 'ဟွာ ဟုန်', en: 'Rose', exVi: 'Tặng em một bông hoa hồng.', exMm: 'နင့်အတွက် နှင်းဆီပန်းတစ်ပွင့် ပေးမယ်။' },
+      { id: 'r3', cat: 'romance', emoji: '🌅', vi: 'Hoàng hôn', syl: 'Hoàng • hôn', mm: 'နေဝင်ချိန်', phon: 'ဟွမ် ဟွန်', en: 'Sunset', exVi: 'Ngắm hoàng hôn cùng nhau nhé.', exMm: 'နေဝင်ချိန်ကို အတူတူ ကြည့်ကြမယ်နော်။' },
+      { id: 'r4', cat: 'romance', emoji: '🥺', vi: 'Nhớ lắm', syl: 'Nhớ • lắm', mm: 'အရမ်းလွမ်းတယ်', phon: 'ညော လမ်း', en: 'Miss you so much', exVi: 'Hôm nay em nhớ anh lắm!', exMm: 'ဒီနေ့ အစ်ကို့ကို အရမ်းလွမ်းတယ်!' },
+      { id: 'r5', cat: 'romance', emoji: '💌', vi: 'Hẹn hò', syl: 'Hẹn • hò', mm: 'ချိန်းတွေ့သည်', phon: 'ဟန့် ဟော်', en: 'Date', exVi: 'Cuối tuần mình đi hẹn hò nha.', exMm: 'ပိတ်ရက် ချိန်းတွေ့ကြမယ်နော်။' },
+      { id: 'r6', cat: 'romance', emoji: '💖', vi: 'Trái tim', syl: 'Trái • tim', mm: 'နှလုံးသား', phon: 'ချိုင်း တင်မ်', en: 'Heart', exVi: 'Trái tim em đập nhanh quá.', exMm: 'နှလုံးသားလေး အရမ်းခုန်နေတယ်။' },
+      { id: 'r7', cat: 'romance', emoji: '💞', vi: 'Ngọt ngào', syl: 'Ngọt • ngào', mm: 'ချိုမြိန်သော', phon: 'ငေါ့ ငါဝ်', en: 'Sweet', exVi: 'Lời chúc thật ngọt ngào!', exMm: 'ဆုတောင်းစကားလေးက တကယ်ချိုမြိန်တယ်!' },
+
+      // CAFE (7)
+      { id: 'c1', cat: 'cafe', emoji: '🧋', vi: 'Trà sữa', syl: 'Trà • sữa', mm: 'နို့လက်ဖက်ရည်', phon: 'ချာ ဆွား', en: 'Milk tea', exVi: 'Cho em một ly trà sữa nha!', exMm: 'နို့လက်ဖက်ရည် တစ်ခွက်ပေးပါနော်!' },
+      { id: 'c2', cat: 'cafe', emoji: '🍰', vi: 'Bánh ngọt', syl: 'Bánh • ngọt', mm: 'ကိတ်မုန့်', phon: 'ဘိုင်း ငေါ့', en: 'Cake / Pastry', exVi: 'Bánh ngọt dâu tây ngon lắm!', exMm: 'စတော်ဘယ်ရီကိတ်မုန့် အရမ်းအရသာရှိတယ်!' },
+      { id: 'c3', cat: 'cafe', emoji: '📸', vi: 'Chụp ảnh', syl: 'Chụp • ảnh', mm: 'ဓာတ်ပုံရိုက်သည်', phon: 'ချုပ် အိုင်း', en: 'Take photos', exVi: 'Chụp ảnh giúp em một tấm nhé!', exMm: 'ဓာတ်ပုံတစ်ပုံ ရိုက်ပေးပါနော်!' },
+      { id: 'c4', cat: 'cafe', emoji: '🍯', vi: 'Ít đường thôi', syl: 'Ít • đường • thôi', mm: 'အချိုလျှော့မယ်', phon: 'အစ် ဒွန်း ထွိုင်', en: 'Less sweet please', exVi: 'Em uống trà sữa ít đường thôi ạ.', exMm: 'နို့လက်ဖက်ရည် အချိုလျှော့ပေးပါရှင့်။' },
+      { id: 'c5', cat: 'cafe', emoji: '☕', vi: 'Cà phê sữa đá', syl: 'Cà • phê • sữa • đá', mm: 'ရေခဲနို့ကော်ဖီ', phon: 'ကာ ဖေး ဆွား ဒါး', en: 'Iced milk coffee', exVi: 'Cà phê sữa đá rất thơm.', exMm: 'ရေခဲနို့ကော်ဖီက အရမ်းမွှေးတယ်။' },
+      { id: 'c6', cat: 'cafe', emoji: '🌷', vi: 'Quán xinh quá', syl: 'Quán • xinh • quá', mm: 'ဆိုင်လေးက အရမ်းလှတယ်', phon: 'ကွမ်း ဆင်း ကွား', en: 'So pretty café', exVi: 'Ôi, quán này xinh quá đi!', exMm: 'အိုး၊ ဒီဆိုင်လေး အရမ်းလှတာပဲ!' },
+      { id: 'c7', cat: 'cafe', emoji: '🥐', vi: 'Ngon quá', syl: 'Ngon • quá', mm: 'အရမ်းအရသာရှိတယ်', phon: 'ငွန် ကွား', en: 'So delicious', exVi: 'Bánh ở đây ngon quá nè!', exMm: 'ဒီကမုန့်က အရမ်းအရသာရှိတာပဲလေ!' },
+
+      // CUTE DAILY (7)
+      { id: 'd1', cat: 'cute', emoji: '👋', vi: 'Xin chào', syl: 'Xin • chào', mm: 'မင်္ဂလာပါ', phon: 'ဆင်း ချာဝ်', en: 'Hello', exVi: 'Xin chào! Rất vui được gặp bạn.', exMm: 'မင်္ဂလာပါ! တွေ့ရတာ ဝမ်းသာပါတယ်။' },
+      { id: 'd2', cat: 'cute', emoji: '💐', vi: 'Cảm ơn ạ', syl: 'Cảm • ơn • ạ', mm: 'ကျေးဇူးတင်ပါတယ်ရှင့်', phon: 'ကမ် အွန်း အာ့', en: 'Thank you (polite)', exVi: 'Cảm ơn chị nhiều ạ!', exMm: 'ကျေးဇူးအများကြီးတင်ပါတယ် အစ်မရှင့်!' },
+      { id: 'd3', cat: 'cute', emoji: '😍', vi: 'Xinh quá đi', syl: 'Xinh • quá • đi', mm: 'အရမ်းလှတာပဲ', phon: 'ဆင်း ကွား ဒီ', en: 'So pretty!', exVi: 'Váy mới của bạn xinh quá đi!', exMm: 'ဂါဝန်အသစ်လေး အရမ်းလှတာပဲ!' },
+      { id: 'd4', cat: 'cute', emoji: '🌙', vi: 'Ngủ ngon nhé', syl: 'Ngủ • ngon • nhé', mm: 'အိပ်မက်လှလှမက်ပါစေ', phon: 'ငူ ငွန် ညဲ', en: 'Good night', exVi: 'Khuya rồi, ngủ ngon nhé!', exMm: 'ညနက်နေပြီ၊ အိပ်မက်လှလှမက်ပါစေနော်!' },
+      { id: 'd5', cat: 'cute', emoji: '💪', vi: 'Cố lên nha', syl: 'Cố • lên • nha', mm: 'ကြိုးစားထားနော်', phon: 'ကိုး လင်း ညာ', en: 'You got this!', exVi: 'Hôm nay cố lên nha!', exMm: 'ဒီနေ့ ကြိုးစားထားနော်!' },
+      { id: 'd6', cat: 'cute', emoji: '🥰', vi: 'Thích quá', syl: 'Thích • quá', mm: 'အရမ်းကြိုက်တယ်', phon: 'ထစ် ကွား', en: 'Love it!', exVi: 'Món quà này mình thích quá!', exMm: 'ဒီလက်ဆောင်လေး အရမ်းကြိုက်တယ်!' },
+      { id: 'd7', cat: 'cute', emoji: '⏳', vi: 'Chờ em chút nha', syl: 'Chờ • em • chút • nha', mm: 'ခဏလေးစောင့်ပေးပါနော်', phon: 'ချော် အမ် ချွတ် ညာ', en: 'Wait for me a bit', exVi: 'Em tô son xong ngay, chờ em chút nha!', exMm: 'နှုတ်ခမ်းနီလိမ်းပြီးတော့မယ်၊ ခဏလေးစောင့်ပေးပါနော်!' }
+    ];
+
+    const CHAT_SCENARIOS = {
+      lipstick: {
+        avatar: '💄',
+        steps: [
+          { vi: 'Xin chào em gái! Hôm nay em muốn tìm son môi màu gì nè?', mm: 'မင်္ဂလာပါ ညီမလေး! ဒီနေ့ ဘယ်လိုနှုတ်ခမ်းနီအရောင် ရှာနေလဲ?', choices: [
+            { vi: 'Dạ, em muốn tìm son màu hồng cánh hoa ạ! 🌸', mm: 'ပန်းပွင့်ဖတ် ပန်းရောင်နှုတ်ခမ်းနီလေး ရှာချင်လို့ပါရှင့်!' },
+            { vi: 'Chị ơi, cho em xem màu hồng đào nha! 🍑', mm: 'အစ်မရေ၊ မက်မွန်ပန်းရောင်လေး ပြပေးပါနော်!' }
+          ]},
+          { vi: 'Màu này xinh lắm luôn! Em thử lên môi xem có thích không nhé.', mm: 'ဒီအရောင်လေး အရမ်းလှတယ်! စမ်းလိမ်းကြည့်ပါဦးနော်။', choices: [
+            { vi: 'Ôi, màu này xinh quá đi! Em thích lắm! ✨', mm: 'အိုး၊ ဒီအရောင် အရမ်းလှတာပဲ! အရမ်းကြိုက်တယ်!' },
+            { vi: 'Cảm ơn chị ạ, em lấy thỏi này nha! 💖', mm: 'ကျေးဇူးတင်ပါတယ် အစ်မရှင့်၊ ဒီတစ်ချောင်း ယူမယ်နော်!' }
+          ]},
+          { vi: 'Cảm ơn em gái dễ thương! Chúc em hôm nay thật xinh đẹp nha! 🎀', mm: 'ချစ်စရာညီမလေး ကျေးဇူးတင်ပါတယ်! ဒီနေ့ အရမ်းလှပပါစေနော်!', isEnd: true }
+        ]
+      },
+      sunset: {
+        avatar: '🌅',
+        steps: [
+          { vi: 'Chào em! Hôm nay em mặc váy dễ thương quá đi! 🌸', mm: 'မင်္ဂလာပါ! ဒီနေ့ ဂါဝန်လေးနဲ့ အရမ်းချစ်စရာကောင်းနေတယ်!', choices: [
+            { vi: 'Cảm ơn anh nhiều nha! Quán này xinh quá! 🥰', mm: 'ကျေးဇူးအများကြီးတင်ပါတယ် အစ်ကို! ဒီဆိုင်လေး အရမ်းလှတယ်!' },
+            { vi: 'Hihi, hôm nay em nhớ anh lắm đó! 💖', mm: 'ဟိဟိ၊ ဒီနေ့ အစ်ကို့ကို အရမ်းလွမ်းနေတာ!' }
+          ]},
+          { vi: 'Em muốn uống trà sữa ít đường hay ăn bánh ngọt không?', mm: 'နို့လက်ဖက်ရည် အချိုလျှော့ သောက်မလား၊ ကိတ်မုန့်စားမလား?', choices: [
+            { vi: 'Cho em trà sữa ít đường thôi nha! 🧋', mm: 'နို့လက်ဖက်ရည် အချိုလျှော့ပေးပါနော်!' },
+            { vi: 'Em muốn uống trà sữa và chụp ảnh hoàng hôn! 📸', mm: 'နို့လက်ဖက်ရည်သောက်ပြီး နေဝင်ချိန် ဓာတ်ပုံရိုက်ချင်တယ်!' }
+          ]},
+          { vi: 'Hoàng hôn hôm nay đẹp giống nụ cười của em vậy! Hẹn hò vui quá! 💐', mm: 'ဒီနေ့ နေဝင်ချိန်က နင့်အပြုံးလေးလိုပဲ လှတယ်! ချိန်းတွေ့ရတာ အရမ်းပျော်တယ်!', isEnd: true }
+        ]
+      }
+    };
+
+    const POSTCARD_CHIPS = [
+      { vi: 'Xin chào cậu! 🌸', mm: 'မင်္ဂလာပါ!' },
+      { vi: 'Hôm nay cậu xinh quá đi! ✨', mm: 'ဒီနေ့ နင် အရမ်းလှတာပဲ!' },
+      { vi: 'Nhớ cậu lắm luôn nha! 🥺', mm: 'နင့်ကို အရမ်းလွမ်းနေတယ်နော်!' },
+      { vi: 'Đi uống trà sữa nhé! 🧋', mm: 'နို့လက်ဖက်ရည် သွားသောက်ကြမယ်နော်!' },
+      { vi: 'Đừng quên bôi kem chống nắng nha! ☀️', mm: 'နေရောင်ကာခရင်မ် လိမ်းဖို့ မမေ့နဲ့နော်!' },
+      { vi: 'Cảm ơn cậu nhiều ạ! 💖', mm: 'ကျေးဇူးအများကြီးတင်ပါတယ်ရှင့်!' },
+      { vi: 'Ngủ ngon nhé công chúa! 🌙', mm: 'အိပ်မက်လှလှမက်ပါစေ မင်းသမီးလေး!' }
+    ];
+
+    /* ============================================================
+       2. STATE & PERSISTENCE
+       ============================================================ */
+    const STORE_KEY = 'xinh_viet_os_v2';
+    let state = {
+      stars: 10,
+      learned: [],
+      favorites: [],
+      mood: 'happy',
+      rate: 1.0,
+      sfx: true,
+      audioMode: 'cloud',
+      selectedVoiceURI: ''
+    };
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (raw) state = { ...state, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function addStars(n) {
+      state.stars += n;
+      saveState();
+      updateUIStats();
+      playChime();
+    }
+
+    /* ============================================================
+       3. AUDIO: CROSS-BROWSER VN_AUDIO_ENGINE + RETRO PIXEL SFX
+       ============================================================ */
+    let audioCtx = null;
+
+    function playClick() {
+      if (!state.sfx) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(520, audioCtx.currentTime);
+        osc.frequency.exponentialRampToValueAtTime(760, audioCtx.currentTime + 0.045);
+        gain.gain.setValueAtTime(0.035, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.05);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.05);
+      } catch (e) {}
+    }
+
+    function playChime() {
+      if (!state.sfx) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime + i * 0.07);
+          gain.gain.setValueAtTime(0.06, audioCtx.currentTime + i * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + i * 0.07 + 0.14);
+          osc.connect(gain); gain.connect(audioCtx.destination);
+          osc.start(audioCtx.currentTime + i * 0.07);
+          osc.stop(audioCtx.currentTime + i * 0.07 + 0.14);
+        });
+      } catch (e) {}
+    }
+
+    const VN_AUDIO_ENGINE = {
+      viVoices: [],
+      activeAudio: null,
+      activeBtn: null,
+      playToken: 0,
+      speakTimer: null,
+      urlCache: new Map(),
+
+      init() {
+        this.detectLocalVoices();
+        if ('speechSynthesis' in window) {
+          window.speechSynthesis.onvoiceschanged = () => this.detectLocalVoices();
+          // Poll briefly for Chrome/Edge/Safari async voice loading
+          let tries = 0;
+          const poll = setInterval(() => {
+            tries++;
+            this.detectLocalVoices();
+            if (this.viVoices.length > 0 || tries >= 10) clearInterval(poll);
+          }, 250);
+        }
+        this.updateControlUI();
+      },
+
+      scoreVoice(v) {
+        const name = (v.name || '').toLowerCase();
+        if (name.includes('google') && (name.includes('tiếng việt') || name.includes('viet'))) return 100;
+        if (name.includes('hoaimy') || name.includes('namminh')) return name.includes('natural') || name.includes('online') ? 95 : 90;
+        if (name.includes('linh')) return 80;
+        if ((v.lang || '').toLowerCase() === 'vi-vn') return 60;
+        return 40;
+      },
+
+      detectLocalVoices() {
+        if (!('speechSynthesis' in window)) {
+          this.viVoices = [];
+          this.updateControlUI();
+          return;
+        }
+        const all = window.speechSynthesis.getVoices() || [];
+        // STRICT Vietnamese filter — never allow English fallback voices
+        const filtered = all.filter(v => {
+          const lang = (v.lang || '').toLowerCase();
+          const name = (v.name || '');
+          return lang.startsWith('vi') || /viet|hoaimy|namminh|linh/i.test(name);
+        });
+        filtered.sort((a, b) => this.scoreVoice(b) - this.scoreVoice(a));
+        this.viVoices = filtered;
+
+        if (this.viVoices.length > 0) {
+          const stillExists = this.viVoices.some(v => v.voiceURI === state.selectedVoiceURI);
+          if (!stillExists) {
+            state.selectedVoiceURI = this.viVoices[0].voiceURI;
+            saveState();
+          }
+        }
+        this.updateControlUI();
+      },
+
+      getSelectedLocalVoice() {
+        if (!this.viVoices.length) return null;
+        return this.viVoices.find(v => v.voiceURI === state.selectedVoiceURI) || this.viVoices[0];
+      },
+
+      updateControlUI() {
+        const cloudBtn = document.getElementById('mode-cloud-btn');
+        const localBtn = document.getElementById('mode-local-btn');
+        const sel = document.getElementById('local-voice-select');
+        const badge = document.getElementById('audio-status-badge');
+        if (!cloudBtn || !localBtn || !sel || !badge) return;
+
+        const isCloud = state.audioMode === 'cloud';
+        cloudBtn.className = `px-2.5 py-1 font-bold text-[11px] transition-colors ${isCloud ? 'bg-babyPink' : 'bg-white'}`;
+        localBtn.className = `px-2.5 py-1 font-bold text-[11px] border-l-2 border-ink transition-colors ${!isCloud ? 'bg-babyPink' : 'bg-white'}`;
+
+        if (this.viVoices.length === 0) {
+          sel.innerHTML = '<option value="">Trình duyệt chưa có giọng VN</option>';
+          sel.disabled = true;
+        } else {
+          sel.disabled = false;
+          sel.innerHTML = this.viVoices.map(v => {
+            const label = v.name.replace(/Microsoft |Google |Online \(Natural\) - /gi, '').trim();
+            return `<option value="${v.voiceURI.replace(/"/g, '&quot;')}" ${v.voiceURI === state.selectedVoiceURI ? 'selected' : ''}>${label}</option>`;
+          }).join('');
+        }
+
+        if (isCloud) {
+          badge.className = 'font-bold text-[11px] px-2 py-0.5 bg-[#D4F8E8] border-2 border-ink rounded';
+          badge.textContent = '🔊 Cloud VN (Chuẩn)';
+        } else {
+          const v = this.getSelectedLocalVoice();
+          if (v) {
+            const shortName = v.name.replace(/Online \(Natural\) - /gi, '').slice(0, 22);
+            badge.className = 'font-bold text-[11px] px-2 py-0.5 bg-skyPixel border-2 border-ink rounded';
+            badge.textContent = `🔊 Local: ${shortName}`;
+          } else {
+            badge.className = 'font-bold text-[11px] px-2 py-0.5 bg-pinkBar border-2 border-ink rounded';
+            badge.textContent = '⚠️ Chưa có giọng VN máy';
+          }
+        }
+      },
+
+      stopAll() {
+        this.playToken++;
+        if (this.speakTimer) {
+          clearTimeout(this.speakTimer);
+          this.speakTimer = null;
+        }
+        if (this.activeAudio) {
+          try {
+            this.activeAudio.pause();
+            this.activeAudio.onended = null;
+            this.activeAudio.onerror = null;
+            this.activeAudio.src = '';
+          } catch (e) {}
+          this.activeAudio = null;
+        }
+        if ('speechSynthesis' in window) {
+          try { window.speechSynthesis.cancel(); } catch (e) {}
+        }
+        if (this.activeBtn) {
+          this.activeBtn.classList.remove('speaking-active');
+          this.activeBtn = null;
+        }
+      },
+
+      chunkText(text, maxLen = 155) {
+        const clean = text.replace(/\s+/g, ' ').trim();
+        if (!clean) return [];
+        if (clean.length <= maxLen) return [clean];
+        const parts = clean.split(/(?<=[.!?。,;:])\s+/);
+        const chunks = [];
+        let buf = '';
+        for (const p of parts) {
+          if ((buf + ' ' + p).trim().length <= maxLen) {
+            buf = (buf + ' ' + p).trim();
+          } else {
+            if (buf) chunks.push(buf);
+            if (p.length <= maxLen) {
+              buf = p;
+            } else {
+              const words = p.split(' ');
+              let wBuf = '';
+              for (const w of words) {
+                if ((wBuf + ' ' + w).trim().length <= maxLen) {
+                  wBuf = (wBuf + ' ' + w).trim();
+                } else {
+                  if (wBuf) chunks.push(wBuf);
+                  wBuf = w;
+                }
+              }
+              buf = wBuf;
+            }
+          }
+        }
+        if (buf) chunks.push(buf);
+        return chunks;
+      },
+
+      getCloudUrl(chunk) {
+        if (!this.urlCache.has(chunk)) {
+          const url = `https://translate.google.com/translate_tts?ie=UTF-8&tl=vi&client=tw-ob&q=${encodeURIComponent(chunk)}`;
+          this.urlCache.set(chunk, url);
+        }
+        return this.urlCache.get(chunk);
+      },
+
+      playCloud(text, rate, btnEl, token) {
+        const chunks = this.chunkText(text);
+        if (!chunks.length) return;
+        let idx = 0;
+
+        const playNext = () => {
+          if (token !== this.playToken) return;
+          if (idx >= chunks.length) {
+            if (btnEl) btnEl.classList.remove('speaking-active');
+            this.activeAudio = null;
+            return;
+          }
+          const audio = new Audio();
+          audio.referrerPolicy = 'no-referrer';
+          audio.src = this.getCloudUrl(chunks[idx]);
+          audio.playbackRate = rate < 0.9 ? 0.72 : 1.0;
+          if ('preservesPitch' in audio) audio.preservesPitch = true;
+          if ('webkitPreservesPitch' in audio) audio.webkitPreservesPitch = true;
+
+          this.activeAudio = audio;
+          audio.onended = () => {
+            idx++;
+            playNext();
+          };
+          audio.onerror = () => {
+            if (token !== this.playToken) return;
+            // Fallback to strictly verified local vi-VN voice if offline
+            this.activeAudio = null;
+            const localOk = this.playLocal(text, rate, btnEl, token, true);
+            if (!localOk) {
+              if (btnEl) btnEl.classList.remove('speaking-active');
+              showToast('⚠️ Đang ngoại tuyến & thiết bị chưa cài giọng tiếng Việt (vi-VN). Hãy kết nối mạng để dùng Cloud VN nhé! 🌸');
+            }
+          };
+          audio.play().catch(() => {
+            if (token !== this.playToken) return;
+            const localOk = this.playLocal(text, rate, btnEl, token, true);
+            if (!localOk) {
+              if (btnEl) btnEl.classList.remove('speaking-active');
+              showToast('⚠️ Không phát được Cloud VN & máy chưa cài giọng vi-VN. Hãy kiểm tra kết nối mạng nhé! 🌸');
+            }
+          });
+        };
+
+        playNext();
+      },
+
+      playLocal(text, rate, btnEl, token, isFallback = false) {
+        this.detectLocalVoices();
+        const voice = this.getSelectedLocalVoice();
+        // CRITICAL: Never allow speechSynthesis to speak if no genuine Vietnamese voice exists
+        if (!voice || !('speechSynthesis' in window)) {
+          if (!isFallback) {
+            if (btnEl) btnEl.classList.remove('speaking-active');
+            showToast('⚠️ Trình duyệt chưa có giọng tiếng Việt! Đang tự chuyển sang Cloud VN chuẩn... ☁️');
+            setAudioMode('cloud', true);
+            this.playCloud(text, rate, btnEl, token);
+          }
+          return false;
+        }
+
+        try { window.speechSynthesis.cancel(); } catch (e) {}
+        // 40ms tick fixes Chrome/Edge speechSynthesis hang after cancel()
+        this.speakTimer = setTimeout(() => {
+          if (token !== this.playToken) return;
+          const u = new SpeechSynthesisUtterance(text);
+          u.voice = voice;
+          u.lang = 'vi-VN';
+          u.rate = rate < 0.9 ? 0.72 : 1.0;
+          u.pitch = 1.02;
+          u.onend = () => { if (btnEl) btnEl.classList.remove('speaking-active'); };
+          u.onerror = () => { if (btnEl) btnEl.classList.remove('speaking-active'); };
+          window.speechSynthesis.speak(u);
+        }, 40);
+        return true;
+      },
+
+      speak(text, btnEl = null, customRate = null) {
+        if (!text) return;
+        playClick();
+        this.stopAll();
+        const token = this.playToken;
+
+        let rate = state.rate;
+        if (typeof customRate === 'boolean') {
+          rate = customRate ? 0.72 : 1.0;
+        } else if (typeof customRate === 'number') {
+          rate = customRate;
+        }
+
+        if (btnEl && btnEl.classList) {
+          this.activeBtn = btnEl;
+          btnEl.classList.add('speaking-active');
+        }
+
+        if (state.audioMode === 'cloud') {
+          this.playCloud(text, rate, btnEl, token);
+        } else {
+          this.playLocal(text, rate, btnEl, token, false);
+        }
+      }
+    };
+
+    function speakVN(text, btnEl = null, customRate = null) {
+      // Support both speakVN(text, btnEl, rate) and speakVN(text, slowBool)
+      if (typeof btnEl === 'boolean') {
+        VN_AUDIO_ENGINE.speak(text, null, btnEl);
+      } else {
+        VN_AUDIO_ENGINE.speak(text, btnEl, customRate);
+      }
+    }
+
+    function setAudioMode(mode, silent = false) {
+      if (!silent) playClick();
+      state.audioMode = mode;
+      saveState();
+      VN_AUDIO_ENGINE.updateControlUI();
+      if (!silent) {
+        showToast(mode === 'cloud' ? '☁️ Đã bật Cloud VN (Chuẩn mọi trình duyệt)' : '💻 Đã chuyển sang Giọng máy (Local vi-VN)');
+      }
+    }
+
+    function selectLocalVoice(uri) {
+      playClick();
+      state.selectedVoiceURI = uri;
+      state.audioMode = 'local';
+      saveState();
+      VN_AUDIO_ENGINE.updateControlUI();
+      showToast('💻 Đã chọn giọng máy tiếng Việt!');
+    }
+
+    function toggleSpeed() {
+      playClick();
+      state.rate = state.rate === 1.0 ? 0.7 : 1.0;
+      saveState();
+      document.getElementById('speed-text').textContent = state.rate === 1.0 ? '1.0x' : '0.7x';
+      showToast(state.rate === 0.7 ? 'Chế độ đọc chậm 0.7x 🐢' : 'Tốc độ đọc bình thường 1.0x 🔊');
+    }
+
+    function toggleSfx() {
+      state.sfx = !state.sfx;
+      saveState();
+      document.getElementById('sfx-text').textContent = state.sfx ? '♪ ON' : '♪ OFF';
+      if (state.sfx) playClick();
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-2 bg-ink text-white border-2 border-white rounded-lg font-bold text-xs shadow-[3px_3px_0_#FFB5E8] transition-opacity';
+      el.textContent = msg;
+      box.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; setTimeout(() => el.remove(), 250); }, 2300);
+    }
+
+    /* ============================================================
+       4. NAVIGATION & STATS
+       ============================================================ */
+    const TAB_META = {
+      home:  { icon: '💾', title: 'HOME.EXE — Bàn Làm Việc Xinh' },
+      map:   { icon: '📁', title: 'MAP_MM_VN.DIR — Mapping Myanmar → Việt' },
+      tones: { icon: '🎧', title: 'TONES.WAV — 6 Thanh Việt ↔ 4 Thanh MM' },
+      vocab: { icon: '💄', title: 'TU_DO_XINH.APP — Từ Vựng Làm Đẹp & Lãng Mạn' },
+      games: { icon: '💌', title: 'LOVE_MAIL.EXE — Hội Thoại & Mini-Games' }
+    };
+
+    function switchTab(tab) {
+      playClick();
+      document.querySelectorAll('.tab-view').forEach(el => el.classList.add('hidden'));
+      document.getElementById('tab-' + tab).classList.remove('hidden');
+
+      document.getElementById('main-win-icon').textContent = TAB_META[tab].icon;
+      document.getElementById('main-win-title').textContent = TAB_META[tab].title;
+
+      document.querySelectorAll('.dock-btn').forEach(btn => {
+        if (btn.dataset.tab === tab) {
+          btn.className = 'dock-btn shrink-0 flex flex-col items-center gap-1 px-3 py-2 rounded-lg border-2 border-ink bg-white shadow-[3px_3px_0_#1E182B] -translate-y-0.5 transition-all';
+        } else {
+          btn.className = 'dock-btn shrink-0 flex flex-col items-center gap-1 px-3 py-2 rounded-lg border-2 border-transparent hover:bg-white/60 transition-all';
+        }
+      });
+    }
+
+    function updateUIStats() {
+      document.getElementById('star-count').textContent = state.stars;
+      document.getElementById('home-learned-count').textContent = `${state.learned.length}/${VOCAB_LIST.length}`;
+      document.getElementById('home-fav-count').textContent = state.favorites.length;
+      document.getElementById('saved-badge-num').textContent = state.favorites.length;
+      const pct = Math.min(100, Math.round((state.learned.length / VOCAB_LIST.length) * 100));
+      document.getElementById('home-progress-pct').textContent = pct + '%';
+      document.getElementById('home-progress-fill').style.width = Math.max(8, pct) + '%';
+    }
+
+    /* ============================================================
+       5. SIDEBAR WIDGETS (LOVE LETTER, MOOD, BUNNY)
+       ============================================================ */
+    let loveIdx = 0;
+    let bunnyIdx = 0;
+
+    function renderLoveLetter() {
+      const l = LOVE_LETTERS[loveIdx];
+      document.getElementById('ll-vi').textContent = l.vi;
+      document.getElementById('ll-mm').textContent = l.mm;
+    }
+    function nextLoveLetter() {
+      playClick();
+      loveIdx = (loveIdx + 1) % LOVE_LETTERS.length;
+      renderLoveLetter();
+    }
+    function speakLoveLetter(btn) {
+      speakVN(LOVE_LETTERS[loveIdx].vi, btn);
+    }
+
+    function setMood(m) {
+      playClick();
+      state.mood = m;
+      saveState();
+      const d = MOOD_DATA[m];
+      document.getElementById('mood-title-vi').textContent = d.vi;
+      document.getElementById('mood-title-mm').textContent = d.mm;
+      ['tired', 'happy', 'miss'].forEach(k => {
+        const b = document.getElementById('mood-btn-' + k);
+        b.classList.toggle('ring-2', k === m);
+        b.classList.toggle('ring-ink', k === m);
+        b.classList.toggle('scale-110', k === m);
+      });
+      document.getElementById('bunny-tip-vi').textContent = d.tipVi;
+      document.getElementById('bunny-tip-mm').textContent = d.tipMm;
+    }
+    function speakMood(btn) {
+      speakVN(MOOD_DATA[state.mood].say, btn);
+    }
+
+    function nextBunnyTip() {
+      playClick();
+      bunnyIdx = (bunnyIdx + 1) % BUNNY_TIPS.length;
+      document.getElementById('bunny-tip-vi').textContent = BUNNY_TIPS[bunnyIdx].vi;
+      document.getElementById('bunny-tip-mm').textContent = BUNNY_TIPS[bunnyIdx].mm;
+    }
+
+    /* ============================================================
+       6. TAB 2: MYANMAR -> VIETNAMESE MAPPING
+       ============================================================ */
+    function switchMapSub(sub) {
+      playClick();
+      document.querySelectorAll('.map-sub-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('map-sub-' + sub).classList.remove('hidden');
+      document.querySelectorAll('.map-sub-btn').forEach(b => {
+        b.className = b.dataset.mapsub === sub
+          ? 'map-sub-btn pixel-btn px-3 py-1.5 rounded text-xs font-bold bg-babyPink'
+          : 'map-sub-btn pixel-btn px-3 py-1.5 rounded text-xs font-bold bg-white';
+      });
+    }
+
+    function renderSoundMapping() {
+      document.getElementById('sound-superpowers-grid').innerHTML = SOUND_SUPERPOWERS.map(s => `
+        <div class="bg-white border-2 border-ink rounded-lg p-3.5 space-y-2 shadow-[3px_3px_0_#B2A4FF]">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-base text-ink">${s.vn} <span class="text-pastelPurple">↔</span> <span class="myanmar-text">${s.mm}</span></span>
+            <span class="font-pixel text-[9px] px-2 py-0.5 bg-pinkBar border border-ink rounded">${s.badge}</span>
+          </div>
+          <p class="text-xs text-ink/80">${s.desc}</p>
+          <div class="flex flex-wrap gap-1.5 pt-1">
+            ${s.examples.map(ex => `
+              <button onclick="speakVN('${ex.w}', this)" class="pixel-btn px-2.5 py-1 bg-[#F6F3FF] rounded text-xs flex items-center gap-1">
+                <b>${ex.w}</b> <span class="myanmar-text text-[11px] text-ink/75">(${ex.m})</span> 🔊
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('sound-watch-grid').innerHTML = SOUND_WATCH.map(s => `
+        <div class="bg-white border-2 border-ink rounded-lg p-3 space-y-1.5">
+          <div class="font-bold text-sm">${s.vn} ↔ <span class="myanmar-text">${s.mm}</span></div>
+          <p class="text-xs text-ink/75">${s.desc}</p>
+          <button onclick="speakVN('${s.ex}', this)" class="pixel-btn px-2.5 py-1 bg-pinkBar/60 rounded text-xs font-semibold">
+            🔊 ${s.ex} <span class="myanmar-text">(${s.exMm})</span>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    // SOV <-> SVO Visualizer
+    let currentSyntaxIdx = 0;
+    let isSVO = false;
+
+    function renderSyntaxSelector() {
+      document.getElementById('syntax-selector').innerHTML = SYNTAX_SENTENCES.map((s, i) => `
+        <button onclick="selectSyntax(${i})" class="pixel-btn px-3 py-1 rounded text-xs font-bold ${i === currentSyntaxIdx ? 'bg-pastelPurple' : 'bg-white'}">
+          #${i + 1} ${s.fullVn}
+        </button>
+      `).join('');
+    }
+
+    function selectSyntax(idx) {
+      playClick();
+      currentSyntaxIdx = idx;
+      isSVO = false;
+      renderSyntaxSelector();
+      renderSyntaxStage();
+    }
+
+    function toggleSyntaxOrder() {
+      playChime();
+      isSVO = !isSVO;
+      renderSyntaxStage();
+      if (isSVO) speakVN(SYNTAX_SENTENCES[currentSyntaxIdx].fullVn);
+    }
+
+    function renderSyntaxStage() {
+      const s = SYNTAX_SENTENCES[currentSyntaxIdx];
+      document.getElementById('syntax-mode-badge').textContent = isSVO ? 'MODE: TIẾNG VIỆT (S + V + O)' : 'MODE: MYANMAR (S + O + V)';
+      document.getElementById('syntax-mode-badge').className = `font-pixel text-xs px-3 py-1 border-2 border-ink rounded ${isSVO ? 'bg-babyPink' : 'bg-pastelPurple'}`;
+      document.getElementById('syntax-full-mm').textContent = s.fullMm;
+      document.getElementById('syntax-full-vn').textContent = s.fullVn;
+
+      const blocks = isSVO
+        ? [
+            { role: 'S (Chủ ngữ)', bg: 'bg-[#FFC8EE]', main: s.sVn, sub: s.sMm },
+            { role: 'V (Động từ)', bg: 'bg-[#9AD5FF]', main: s.vVn, sub: s.vMm },
+            { role: 'O (Tân ngữ)', bg: 'bg-[#D8D4EB]', main: s.oVn, sub: s.oMm }
+          ]
+        : [
+            { role: 'S (Chủ ngữ)', bg: 'bg-[#FFC8EE]', main: s.sMm, sub: s.sVn },
+            { role: 'O (Tân ngữ)', bg: 'bg-[#D8D4EB]', main: s.oMm, sub: s.oVn },
+            { role: 'V (Động từ)', bg: 'bg-[#9AD5FF]', main: s.vMm, sub: s.vVn }
+          ];
+
+      document.getElementById('syntax-blocks-stage').innerHTML = blocks.map(b => `
+        <div class="syntax-block ${b.bg} border-2 border-ink rounded-lg p-3 shadow-[3px_3px_0_#1E182B] space-y-1">
+          <div class="font-pixel text-[9px] sm:text-[10px] opacity-75">${b.role}</div>
+          <div class="text-sm sm:text-lg font-bold ${!isSVO ? 'myanmar-text' : ''}">${b.main}</div>
+          <div class="text-[11px] opacity-75 ${isSVO ? 'myanmar-text' : ''}">${b.sub}</div>
+        </div>
+      `).join('');
+    }
+
+    function speakCurrentSyntax(btn) {
+      speakVN(SYNTAX_SENTENCES[currentSyntaxIdx].fullVn, btn);
+    }
+
+    function renderParticles() {
+      document.getElementById('particles-grid').innerHTML = PARTICLES_DATA.map(p => `
+        <div class="bg-white border-2 border-ink rounded-lg p-3.5 space-y-2 shadow-[2px_2px_0_#FFC8EE]">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm"><span class="myanmar-text">${p.mm}</span> → <span class="bg-pinkBar px-1.5 py-0.5 rounded border border-ink">${p.vn}</span></span>
+            <span class="font-pixel text-[9px] text-ink/60">${p.type}</span>
+          </div>
+          <p class="text-xs text-ink/80">${p.desc}</p>
+          <button onclick="speakVN('${p.exVi.replace(/'/g, "\\'")}', this)" class="pixel-btn w-full text-left px-2.5 py-1.5 bg-[#FAF8FF] rounded text-xs space-y-0.5">
+            <div class="font-bold">🔊 ${p.exVi}</div>
+            <div class="myanmar-text text-[11px] text-ink/75">${p.exMm}</div>
+          </button>
+        </div>
+      `).join('');
+    }
+
+    /* ============================================================
+       7. TAB 3: TONES.WAV
+       ============================================================ */
+    let toneQuizTarget = null;
+
+    function renderTones() {
+      document.getElementById('tones-grid').innerHTML = TONES_DATA.map(t => `
+        <div onclick="speakVN('${t.word}', this)" class="bg-white border-2 border-ink rounded-lg p-3.5 cursor-pointer hover:bg-[#FAF8FF] shadow-[3px_3px_0_#1E182B] space-y-2 transition">
+          <div class="flex items-center justify-between">
+            <div class="font-bold text-sm">${t.name} <span class="text-ink/60">${t.mark}</span></div>
+            <span class="px-2 py-0.5 bg-pinkBar border-2 border-ink rounded text-xs font-bold">🔊 ${t.word} (${t.pair})</span>
+          </div>
+          <div class="bg-[#FFF9FD] border-2 border-ink rounded p-1.5">
+            <svg viewBox="0 0 140 76" class="w-full h-14">
+              <line x1="8" y1="38" x2="132" y2="38" stroke="#D8D4EB" stroke-dasharray="4 4" stroke-width="2"/>
+              <path d="${t.path}" fill="none" stroke="${t.color}" stroke-width="4.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div class="text-xs myanmar-text font-semibold text-ink">${t.mmMap}</div>
+          <div class="text-[11px] text-ink/70">${t.desc}</div>
+        </div>
+      `).join('');
+    }
+
+    function setupToneQuiz() {
+      toneQuizTarget = TONES_DATA[Math.floor(Math.random() * TONES_DATA.length)];
+      document.getElementById('tone-quiz-feedback').classList.add('hidden');
+      document.getElementById('tone-quiz-options').innerHTML = TONES_DATA.map(t => `
+        <button onclick="answerToneQuiz('${t.id}')" class="pixel-btn py-2 px-2 bg-[#FAF8FF] rounded text-xs font-bold">
+          ${t.name} (${t.pair})
+        </button>
+      `).join('');
+    }
+
+    function playToneQuiz(btn) {
+      if (!toneQuizTarget) setupToneQuiz();
+      speakVN(toneQuizTarget.pair, btn, 0.85);
+    }
+
+    function answerToneQuiz(id) {
+      const fb = document.getElementById('tone-quiz-feedback');
+      fb.classList.remove('hidden');
+      if (id === toneQuizTarget.id) {
+        fb.className = 'text-center text-xs font-bold py-2 rounded border-2 border-ink bg-[#D4F8E8]';
+        fb.textContent = `★ Chính xác! Đó là thanh ${toneQuizTarget.name} ("${toneQuizTarget.pair}"). +2 ★`;
+        addStars(2);
+        setTimeout(setupToneQuiz, 1400);
+      } else {
+        fb.className = 'text-center text-xs font-bold py-2 rounded border-2 border-ink bg-pinkBar';
+        fb.textContent = '🧸 Suýt đúng rồi! Nhấn NGHE ÂM lại nhé!';
+        playClick();
+      }
+    }
+
+    /* ============================================================
+       8. TAB 4: TU_DO_XINH.APP (VOCABULARY)
+       ============================================================ */
+    let currentVocabCat = 'beauty';
+    let vocabIdx = 0;
+
+    function getVocabPool() {
+      if (currentVocabCat === 'saved') return VOCAB_LIST.filter(v => state.favorites.includes(v.id));
+      return VOCAB_LIST.filter(v => v.cat === currentVocabCat);
+    }
+
+    function setVocabCat(cat) {
+      playClick();
+      currentVocabCat = cat;
+      vocabIdx = 0;
+      document.querySelectorAll('.vcat-btn').forEach(b => {
+        b.className = b.dataset.vcat === cat
+          ? 'vcat-btn pixel-btn shrink-0 px-3 py-1.5 rounded text-xs font-bold bg-babyPink'
+          : 'vcat-btn pixel-btn shrink-0 px-3 py-1.5 rounded text-xs font-bold bg-white';
+      });
+      renderVocabCard();
+    }
+
+    function renderVocabCard() {
+      const pool = getVocabPool();
+      document.getElementById('vocab-flip-card').classList.remove('flipped');
+      if (!pool.length) {
+        document.getElementById('vocab-empty').classList.remove('hidden');
+        document.getElementById('vocab-deck-wrap').classList.add('hidden');
+        return;
+      }
+      document.getElementById('vocab-empty').classList.add('hidden');
+      document.getElementById('vocab-deck-wrap').classList.remove('hidden');
+
+      if (vocabIdx >= pool.length) vocabIdx = 0;
+      const item = pool[vocabIdx];
+      document.getElementById('vocab-cat-title').textContent = currentVocabCat.toUpperCase() + '.DIR';
+      document.getElementById('vocab-counter').textContent = `${vocabIdx + 1} / ${pool.length}`;
+      document.getElementById('vc-emoji').textContent = item.emoji;
+      document.getElementById('vc-vi').textContent = item.vi;
+      document.getElementById('vc-syl').textContent = item.syl;
+      document.getElementById('vc-back-vi').textContent = item.vi;
+      document.getElementById('vc-mm').textContent = item.mm;
+      document.getElementById('vc-mm-phon').textContent = 'Đọc: ' + item.phon;
+      document.getElementById('vc-en').textContent = item.en;
+      document.getElementById('vc-ex-vi').textContent = item.exVi;
+      document.getElementById('vc-ex-mm').textContent = item.exMm;
+
+      document.getElementById('vocab-fav-btn').textContent = state.favorites.includes(item.id) ? '💖' : '🤍';
+      const lBtn = document.getElementById('vocab-learned-btn');
+      if (state.learned.includes(item.id)) {
+        lBtn.className = 'pixel-btn w-full py-2 rounded font-bold text-xs bg-[#D4F8E8]';
+        lBtn.textContent = '✓ Đã thuộc rồi nè ★';
+      } else {
+        lBtn.className = 'pixel-btn w-full py-2 rounded font-bold text-xs bg-babyPink';
+        lBtn.textContent = '★ Đánh dấu đã thuộc (+2 ★)';
+      }
+    }
+
+    function flipVocabCard(e) {
+      if (e && e.target.closest('button')) return;
+      playClick();
+      document.getElementById('vocab-flip-card').classList.toggle('flipped');
+    }
+    function nextVocab() {
+      playClick();
+      const pool = getVocabPool();
+      if (!pool.length) return;
+      vocabIdx = (vocabIdx + 1) % pool.length;
+      renderVocabCard();
+    }
+    function prevVocab() {
+      playClick();
+      const pool = getVocabPool();
+      if (!pool.length) return;
+      vocabIdx = (vocabIdx - 1 + pool.length) % pool.length;
+      renderVocabCard();
+    }
+    function speakVocabCurrent(rate, e, btn) {
+      e.stopPropagation();
+      const pool = getVocabPool();
+      if (pool[vocabIdx]) speakVN(pool[vocabIdx].vi, btn, rate);
+    }
+    function speakVocabExample(e, btn) {
+      e.stopPropagation();
+      const pool = getVocabPool();
+      if (pool[vocabIdx]) speakVN(pool[vocabIdx].exVi, btn);
+    }
+    function toggleFavCurrent(e) {
+      e.stopPropagation();
+      const item = getVocabPool()[vocabIdx];
+      if (!item) return;
+      const idx = state.favorites.indexOf(item.id);
+      if (idx === -1) { state.favorites.push(item.id); showToast('Đã lưu vào Túi Xinh 💖'); playChime(); }
+      else { state.favorites.splice(idx, 1); playClick(); }
+      saveState(); updateUIStats(); renderVocabCard();
+    }
+    function toggleLearnedCurrent(e) {
+      e.stopPropagation();
+      const item = getVocabPool()[vocabIdx];
+      if (!item) return;
+      const idx = state.learned.indexOf(item.id);
+      if (idx === -1) { state.learned.push(item.id); addStars(2); showToast('Giỏi quá! +2 ★'); }
+      else { state.learned.splice(idx, 1); saveState(); updateUIStats(); }
+      renderVocabCard();
+    }
+
+    /* ============================================================
+       9. TAB 5: LOVE_MAIL.EXE (CHAT, SVO BUILDER, POSTCARD)
+       ============================================================ */
+    function switchGameSub(sub) {
+      playClick();
+      document.querySelectorAll('.game-sub-panel').forEach(p => p.classList.add('hidden'));
+      document.getElementById('game-sub-' + sub).classList.remove('hidden');
+      document.querySelectorAll('.game-sub-btn').forEach(b => {
+        b.className = b.dataset.gsub === sub
+          ? 'game-sub-btn pixel-btn px-3 py-1.5 rounded text-xs font-bold bg-babyPink'
+          : 'game-sub-btn pixel-btn px-3 py-1.5 rounded text-xs font-bold bg-white';
+      });
+    }
+
+    // --- CHAT ---
+    let currentChatId = 'lipstick';
+    let chatStep = 0;
+
+    function startChat(id) {
+      playClick();
+      currentChatId = id;
+      chatStep = 0;
+      document.getElementById('chat-pick-lipstick').className = `pixel-btn px-3 py-1.5 rounded text-xs font-bold ${id === 'lipstick' ? 'bg-pinkBar' : 'bg-white'}`;
+      document.getElementById('chat-pick-sunset').className = `pixel-btn px-3 py-1.5 rounded text-xs font-bold ${id === 'sunset' ? 'bg-pinkBar' : 'bg-white'}`;
+      document.getElementById('chat-log').innerHTML = '';
+      renderChatStep();
+    }
+
+    function appendMsg(isUser, vi, mm, av) {
+      const log = document.getElementById('chat-log');
+      const div = document.createElement('div');
+      div.className = `flex items-end gap-2 ${isUser ? 'justify-end' : 'justify-start'}`;
+      const safe = vi.replace(/'/g, "\\'");
+      div.innerHTML = `
+        ${!isUser ? `<div class="w-8 h-8 rounded border-2 border-ink bg-pinkBar flex items-center justify-center text-sm shrink-0">${av}</div>` : ''}
+        <div class="max-w-[82%] p-2.5 rounded-lg border-2 border-ink ${isUser ? 'bg-pastelPurple' : 'bg-white'} space-y-1">
+          <div class="flex items-start justify-between gap-2">
+            <span class="text-xs sm:text-sm font-bold">${vi}</span>
+            <button onclick="speakVN('${safe}', this)" class="text-xs shrink-0">🔊</button>
+          </div>
+          <div class="text-[11px] myanmar-text text-ink/75">${mm}</div>
+        </div>
+      `;
+      log.appendChild(div);
+      log.scrollTop = log.scrollHeight;
+    }
+
+    function renderChatStep() {
+      const sc = CHAT_SCENARIOS[currentChatId];
+      const st = sc.steps[chatStep];
+      appendMsg(false, st.vi, st.mm, sc.avatar);
+      const box = document.getElementById('chat-choices');
+      if (st.isEnd) {
+        addStars(3);
+        box.innerHTML = `<div class="text-center text-xs font-bold py-2 bg-[#D4F8E8] border-2 border-ink rounded">💐 Hoàn thành hội thoại! (+3 ★)</div>`;
+        return;
+      }
+      box.innerHTML = st.choices.map((c, i) => `
+        <button onclick="pickChatChoice(${i})" class="pixel-btn w-full text-left p-2.5 bg-[#FFF9FD] hover:bg-pinkBar/50 rounded space-y-0.5">
+          <div class="text-xs font-bold">${c.vi}</div>
+          <div class="text-[11px] myanmar-text text-ink/70">${c.mm}</div>
+        </button>
+      `).join('');
+    }
+
+    function pickChatChoice(i) {
+      const c = CHAT_SCENARIOS[currentChatId].steps[chatStep].choices[i];
+      appendMsg(true, c.vi, c.mm, '🎀');
+      speakVN(c.vi);
+      chatStep++;
+      setTimeout(renderChatStep, 600);
+    }
+
+    // --- SVO BUILDER GAME ---
+    let svoGameIdx = 0;
+    let svoSelected = [];
+    let svoTiles = [];
+
+    function loadSvoQuestion() {
+      const q = SYNTAX_SENTENCES[svoGameIdx];
+      document.getElementById('svo-game-progress').textContent = `${svoGameIdx + 1} / ${SYNTAX_SENTENCES.length}`;
+      document.getElementById('svo-prompt-mm').textContent = q.fullMm;
+      svoSelected = [];
+      svoTiles = [q.sVn, q.vVn, q.oVn].sort(() => Math.random() - 0.5);
+      document.getElementById('svo-feedback').classList.add('hidden');
+      renderSvoGameUI();
+    }
+
+    function renderSvoGameUI() {
+      const zone = document.getElementById('svo-answer-zone');
+      zone.innerHTML = svoSelected.length
+        ? svoSelected.map((w, i) => `<button onclick="removeSvoTile(${i})" class="pixel-btn px-3 py-1.5 bg-pastelPurple rounded text-xs font-bold">${w} ×</button>`).join('')
+        : `<span class="text-xs text-ink/45 italic">Chạm vào các thẻ từ bên dưới để ghép câu...</span>`;
+
+      const bank = document.getElementById('svo-tile-bank');
+      bank.innerHTML = svoTiles.map((w, i) => {
+        const used = svoSelected.includes(w);
+        return `<button ${used ? 'disabled' : ''} onclick="pickSvoTile(${i})" class="pixel-btn px-3.5 py-2 rounded text-xs font-bold ${used ? 'opacity-35 bg-silverBar' : 'bg-white'}">${w}</button>`;
+      }).join('');
+    }
+
+    function pickSvoTile(i) {
+      playClick();
+      svoSelected.push(svoTiles[i]);
+      renderSvoGameUI();
+    }
+    function removeSvoTile(i) {
+      playClick();
+      svoSelected.splice(i, 1);
+      renderSvoGameUI();
+    }
+    function resetSvoAttempt() {
+      playClick();
+      svoSelected = [];
+      document.getElementById('svo-feedback').classList.add('hidden');
+      renderSvoGameUI();
+    }
+    function checkSvoAnswer() {
+      const q = SYNTAX_SENTENCES[svoGameIdx];
+      const built = svoSelected.join(' ');
+      const fb = document.getElementById('svo-feedback');
+      fb.classList.remove('hidden');
+      if (built === q.fullVn) {
+        fb.className = 'p-3 rounded border-2 border-ink text-xs font-bold bg-[#D4F8E8]';
+        fb.textContent = `✨ Chuẩn SVO luôn! "${q.fullVn}" (+3 ★)`;
+        addStars(3);
+        speakVN(q.fullVn);
+      } else {
+        fb.className = 'p-3 rounded border-2 border-ink text-xs font-bold bg-pinkBar';
+        fb.textContent = `🧸 Chưa đúng thứ tự S + V + O rồi! Gợi ý: Bắt đầu bằng "${q.sVn}" nhé!`;
+        playClick();
+      }
+    }
+    function nextSvoQuestion() {
+      playClick();
+      svoGameIdx = (svoGameIdx + 1) % SYNTAX_SENTENCES.length;
+      loadSvoQuestion();
+    }
+
+    // --- PIXEL POSTCARD ---
+    let pcSelected = [POSTCARD_CHIPS[0], POSTCARD_CHIPS[1]];
+
+    function initPostcard() {
+      document.getElementById('pc-chips').innerHTML = POSTCARD_CHIPS.map((c, i) => `
+        <button onclick="addPcChip(${i})" class="pixel-btn px-2.5 py-1 bg-white hover:bg-pinkBar/60 rounded text-xs font-semibold">+ ${c.vi}</button>
+      `).join('');
+      renderPostcard();
+    }
+    function addPcChip(i) {
+      pcSelected.push(POSTCARD_CHIPS[i]);
+      renderPostcard();
+      speakVN(POSTCARD_CHIPS[i].vi);
+    }
+    function clearPostcard() {
+      playClick();
+      pcSelected = [];
+      renderPostcard();
+    }
+    function renderPostcard() {
+      document.getElementById('pc-vi').textContent = pcSelected.length ? pcSelected.map(c => c.vi).join(' ') : 'Hãy chọn câu tiếng Việt bên trái nhé! 🌸';
+      document.getElementById('pc-mm').textContent = pcSelected.length ? pcSelected.map(c => c.mm).join(' ') : 'ဘယ်ဘက်က စာကြောင်းလေးတွေကို ရွေးပေးပါနော်!';
+    }
+    function speakPostcard(btn) {
+      speakVN(pcSelected.length ? pcSelected.map(c => c.vi).join(' ') : 'Xin chào!', btn);
+    }
+    function copyPostcard() {
+      const txt = pcSelected.map(c => c.vi).join(' ');
+      if (!txt) { showToast('Hãy chọn ít nhất 1 câu nhé! 🌸'); return; }
+      const ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); showToast('Đã sao chép thiệp tiếng Việt! 💌'); addStars(1); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    /* ============================================================
+       10. INIT
+       ============================================================ */
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      document.getElementById('speed-text').textContent = state.rate === 1.0 ? '1.0x' : '0.7x';
+      document.getElementById('sfx-text').textContent = state.sfx ? '♪ ON' : '♪ OFF';
+      VN_AUDIO_ENGINE.init();
+
+      updateUIStats();
+      renderLoveLetter();
+      setMood(state.mood || 'happy');
+      renderSoundMapping();
+      renderSyntaxSelector();
+      renderSyntaxStage();
+      renderParticles();
+      renderTones();
+      setupToneQuiz();
+      setVocabCat('beauty');
+      startChat('lipstick');
+      loadSvoQuestion();
+      initPostcard();
+
+      switchTab('home');
+      switchMapSub('sounds');
+      switchGameSub('chat');
+    });
+  </script>
+</body>
+</html>
